@@ -58,14 +58,15 @@ def corps() -> str:
                 " protection judiciaire de la jeunesse. La loi de programmation du"
                 " 20 novembre 2023 prévoit de le porter à " + valeur("budget_cible")
                 + " en 2027, avec " + valeur("recrutements") + " et 1 800 greffiers"
-                " recrutés sur la période. Sur les crédits, la trajectoire est à peu"
-                " près tenue.</p>",
+                " recrutés sur la période. Le projet de budget pour 2027 s'établit à"
+                " " + valeur("budget") + " : sur les crédits, la trajectoire est"
+                " tenue, et même dépassée.</p>",
                 note(
                     "<p><strong>Un mot sur le périmètre, parce qu'il décide de"
                     " tout.</strong> Les montants cités ici s'entendent"
                     " <em>hors</em> contribution au compte d'affectation spéciale"
                     " « Pensions ». Pensions comprises, la même mission pèse"
-                    " 13,1 Md€ — soit près de 2,5 Md€ de plus pour exactement la"
+                    " 13,4 Md€ — soit près de 2,5 Md€ de plus pour exactement la"
                     " même justice. Les deux chiffres sont exacts ; les confondre"
                     " est la manière la plus simple de faire dire à un budget ce"
                     " qu'on veut. La part de PIB ci-dessus rapporte le budget hors"
@@ -74,10 +75,9 @@ def corps() -> str:
                     genre="vigilance",
                 ),
                 "<p>Deux réserves s'imposent en revanche sur les effectifs. D'abord,"
-                " une promesse de recrutement n'est pas une promesse d'effectifs :"
-                " les départs en retraite et les démissions s'en déduisent, et le"
-                " budget 2026 crée 286 emplois de magistrat pour une cible qui en"
-                " suppose trois cents par an. Ensuite, un magistrat recruté"
+                " atteindre la cible de 2027 ne suffit pas à rejoindre l'Europe :"
+                " la loi prévoit 1 500 magistrats de plus en cinq ans, quand il en"
+                " manque plus de 10 000 pour atteindre la médiane. Ensuite, un magistrat recruté"
                 " aujourd'hui juge dans trois ans — le délai de formation à l'École"
                 " nationale de la magistrature est incompressible, et aucune loi de"
                 " finances ne le raccourcit.</p>",
@@ -94,23 +94,23 @@ def corps() -> str:
                 " nationaux, mais des effectifs rapportés à la population.</p>",
                 barres(
                     (
-                        ("France", 11.3, "11,3", True),
-                        ("Médiane du Conseil de l'Europe", 17.6, "17,6", False),
-                        ("Allemagne", 24.7, "24,7", False),
+                        ("France", 11.8, "11,8", True),
+                        ("Médiane du Conseil de l'Europe", 18.4, "18,4", False),
+                        ("Allemagne", 25.1, "25,1", False),
                     ),
-                    legende="Juges professionnels pour 100 000 habitants, données"
-                            " 2022. Source : CEPEJ, rapport d'évaluation des"
-                            " systèmes judiciaires européens.",
+                    legende="Juges professionnels pour 100 000 habitants. Source :"
+                            " CEPEJ, rapport d'évaluation des systèmes judiciaires"
+                            " européens, édition 2026.",
                 ),
                 barres(
                     (
-                        ("France", 3.2, "3,2", True),
-                        ("Médiane du Conseil de l'Europe", 11.1, "11,1", False),
+                        ("France", 3.4, "3,4", True),
+                        ("Médiane du Conseil de l'Europe", 11.8, "11,8", False),
                     ),
-                    legende="Procureurs pour 100 000 habitants, données 2022."
-                            " Source : CEPEJ. L'écart est ici le plus large de tout"
-                            " le tableau européen, et il porte sur la fonction qui"
-                            " décide des suites données à une plainte.",
+                    legende="Procureurs pour 100 000 habitants. Source : CEPEJ,"
+                            " édition 2026. L'écart est ici bien plus large que pour"
+                            " les juges, et il porte sur la fonction qui décide des"
+                            " suites données à une plainte.",
                 ),
                 note(
                     "<p><strong>Une comparaison n'est pas un verdict.</strong> Les"

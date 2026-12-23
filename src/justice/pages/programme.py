@@ -51,6 +51,26 @@ class Cout:
     investissement: float = 0.0
 
 
+def _milliers(nombre: float) -> str:
+    """Un entier avec ses espaces de milliers, à la française."""
+    return f"{nombre:,.0f}".replace(",", " ")
+
+
+#: La population française au 1er janvier 2026, en centaines de milliers (Insee).
+POPULATION_100K = 691
+#: Juges et procureurs pour 100 000 habitants, CEPEJ, édition 2026. Les deux
+#: termes comptent les juges administratifs : on compare le même périmètre.
+MAGISTRATS_FRANCE = 11.8 + 3.4
+MAGISTRATS_MEDIANE = 18.4 + 11.8
+#: Les postes à créer pour rejoindre la médiane, arrondis à la centaine.
+POSTES_MAGISTRATS = round(
+    (MAGISTRATS_MEDIANE - MAGISTRATS_FRANCE) * POPULATION_100K, -2)
+#: Le greffe et l'équipe : environ 1,3 poste par magistrat recruté.
+POSTES_GREFFE = round(1.3 * POSTES_MAGISTRATS, -2)
+#: Coût complet employeur, en euros par an.
+COUT_MAGISTRAT = 110_000
+COUT_GREFFIER = 65_000
+
 #: Les places nettes que la mesure 14 ouvre en dix ans.
 PLACES_NOUVELLES = 30_000
 #: Ce que coûte une personne détenue par an, en euros : Sénat, commission des
@@ -65,9 +85,11 @@ FONCTIONNEMENT_PRISON = round(PLACES_NOUVELLES * COUT_DETENU_AN / 1e6, -1)
 
 #: Le coût de chaque mesure, par son rang. En millions d'euros courants 2026.
 COUTS: dict[int, Cout] = {
-    1: Cout(1100, "1,1 Md€ par an à terme"),
+    1: Cout(round(POSTES_MAGISTRATS * COUT_MAGISTRAT / 1e6, -1),
+            "1,1 Md€ par an à terme"),
     2: Cout(80, "environ 80 M€ par an"),
-    3: Cout(900, "0,9 Md€ par an à terme"),
+    3: Cout(round(POSTES_GREFFE * COUT_GREFFIER / 1e6, -1),
+            "0,9 Md€ par an à terme"),
     4: Cout(5, "moins de 5 M€ par an"),
     5: Cout(5, "moins de 5 M€ par an"),
     6: Cout(0, "nul"),
@@ -95,8 +117,8 @@ COUTS: dict[int, Cout] = {
 #: figure dans un poste et un seul : c'est ce qui fait du tableau final une
 #: somme et non une affirmation.
 POSTES: tuple[tuple[str, str, tuple[int, ...]], ...] = (
-    ("Magistrats", "environ +9 900 postes", (1,)),
-    ("Greffe et équipe autour du magistrat", "environ +13 000 postes", (3,)),
+    ("Magistrats", f"environ +{_milliers(POSTES_MAGISTRATS)} postes", (1,)),
+    ("Greffe et équipe autour du magistrat", f"environ +{_milliers(POSTES_GREFFE)} postes", (3,)),
     ("Formation et recrutement", "écoles portées au triple", (2,)),
     ("Statistique, publication, ouverture des données", "—", (4, 5, 12, 18)),
     ("Exécution des peines", "—", (9, 10, 11)),
@@ -105,8 +127,8 @@ POSTES: tuple[tuple[str, str, tuple[int, ...]], ...] = (
     ("Réduction du champ pénal", "sans effet budgétaire compté", (6, 7, 8)),
 )
 
-#: Le budget de la mission « Justice » aujourd'hui, hors pensions, en M€.
-BUDGET_ACTUEL = 10629
+#: Le budget 2027 de la mission « Justice », hors pensions, en M€ (projet de loi).
+BUDGET_ACTUEL = 10964
 #: Le produit intérieur brut, en M€, qui sert de dénominateur à la part de PIB.
 PIB = 2991100
 
@@ -171,9 +193,10 @@ def corps() -> str:
             mesure(
                 1, "Une loi de programmation décennale, et non quinquennale",
                 "<p>Trajectoire d'effectifs votée pour dix ans, avec pour cible la"
-                " médiane européenne : 17,6 juges et 11,1 procureurs pour"
-                " 100 000 habitants, soit environ 19 700 magistrats contre 9 800"
-                " aujourd'hui. Le rythme est contraint par la formation, pas par le"
+                " médiane européenne : 18,4 juges et 11,8 procureurs pour"
+                " 100 000 habitants, soit environ 20 900 magistrats, juges"
+                " administratifs compris, contre 10 500 aujourd'hui sur le même"
+                " périmètre. Le rythme est contraint par la formation, pas par le"
                 " budget : c'est pourquoi l'horizon est décennal et non"
                 " quinquennal.</p>",
                 porte="Loi de programmation", cout=COUTS[1].libelle,
@@ -189,9 +212,9 @@ def corps() -> str:
             ),
             mesure(
                 2, "Tripler les capacités de formation, et ouvrir les voies latérales",
-                "<p>Atteindre la cible suppose près de 1 000 magistrats nets par an"
-                " pendant dix ans ; départs déduits, c'est de l'ordre de 1 300 à"
-                " 1 400 recrutements annuels, contre 400 à 550 aujourd'hui. Doubler"
+                "<p>Atteindre la cible suppose plus de 1 000 magistrats nets par an"
+                " pendant dix ans ; départs déduits, c'est de l'ordre de 1 350 à"
+                " 1 450 recrutements annuels, contre 400 à 550 aujourd'hui. Doubler"
                 " les écoles n'y suffit pas : il faut les tripler, et élargir le"
                 " recrutement aux avocats, juristes d'entreprise et universitaires"
                 " expérimentés, avec formation probatoire et évaluation par le"
@@ -643,7 +666,7 @@ def corps() -> str:
                 " brut contre " + valeur("part_pib") + ". Tous les montants de"
                 " cette page s'entendent hors contribution au compte d'affectation"
                 " spéciale « Pensions » : pensions comprises, la mission pèse"
-                " aujourd'hui 13,1 Md€, et confondre les deux périmètres est la"
+                " aujourd'hui 13,4 Md€, et confondre les deux périmètres est la"
                 " manière la plus simple de faire dire n'importe quoi à un"
                 " chiffrage.</p>",
                 encadre(
