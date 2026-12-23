@@ -49,7 +49,7 @@ def corps() -> str:
             (
                 "17,6",
                 "Autant de juges par habitant que la médiane européenne, en dix ans.",
-                "La France compte 11,1 juges professionnels pour 100 000 habitants"
+                "La France compte 11,3 juges professionnels pour 100 000 habitants"
                 " et 3,2 procureurs, contre 17,6 et 11,1 pour la médiane des États"
                 " du Conseil de l'Europe. Ces comptages ne retiennent pas les juges"
                 " non professionnels — consulaires, prud'homaux — et les systèmes"
@@ -62,9 +62,10 @@ def corps() -> str:
                 "12 mois",
                 "Un délai de jugement garanti, et opposable à l'État.",
                 "Douze mois en première instance civile, six pour les litiges"
-                " simples. Au-delà, le justiciable obtient réparation sans avoir à"
-                " prouver une faute : le délai cesse d'être une statistique interne"
-                " pour devenir une obligation de résultat.",
+                " simples. La moyenne est en dessous ; la garantie est pour ceux"
+                " que la moyenne oublie. Au-delà, le justiciable obtient réparation"
+                " sans avoir à prouver une faute : le délai cesse d'être une simple"
+                " statistique pour devenir une obligation de résultat.",
             ),
             (
                 "90 jours",
@@ -72,16 +73,18 @@ def corps() -> str:
                 "Une peine prononcée et jamais exécutée détruit plus de confiance"
                 " qu'une peine clémente exécutée sur-le-champ. Publication"
                 " trimestrielle du stock de peines en attente, juridiction par"
-                " juridiction, et extinction du stock existant en cinq ans.",
+                " juridiction, puis apurement selon un objectif annuel, révisé en"
+                " public une fois le stock connu.",
             ),
             (
                 "− 1 pour + 1",
-                "Aucune incrimination nouvelle sans en abroger une autre.",
-                "Plus de 10 000 infractions seraient en vigueur, réparties dans des"
-                " dizaines de codes, et personne n'en tient le compte exact. Le"
-                " droit pénal doit redevenir l'exception qu'il n'aurait jamais dû"
-                " cesser d'être : un inventaire complet, puis une règle de"
-                " compensation inscrite dans la loi organique.",
+                "Pour chaque infraction créée, une infraction abrogée — ou une"
+                " dérogation motivée.",
+                "La nomenclature du ministère recense plus de 17 000 infractions,"
+                " du crime à la contravention, réparties dans des dizaines de"
+                " codes. Le droit pénal doit redevenir l'exception qu'il n'aurait"
+                " jamais dû cesser d'être : un audit de cette liste, puis une règle"
+                " de compensation inscrite dans la procédure législative.",
             ),
         )),
 
@@ -100,8 +103,9 @@ def corps() -> str:
                     "<li>Des prisons à " + valeur("densite") + " de leur capacité,"
                     " que la France est condamnée à désengorger depuis le "
                     + valeur("cedh") + ".</li>"
-                    "<li>Un juge civil qui met " + valeur("delai_civil") + " à trancher"
-                    " un litige, et autant en appel.</li>"
+                    "<li>Un juge civil qui met " + valeur("delai_civil") + " en moyenne"
+                    " à trancher un litige, et " + valeur("delai_appel") + " de plus"
+                    " en appel.</li>"
                     "</ul>"
                 ),
                 titre_demain="Punir moins de choses, et vraiment",
@@ -111,7 +115,7 @@ def corps() -> str:
                     " C'est le point où le libéralisme et l'efficacité disent la"
                     " même chose.</p>"
                     "<ul>"
-                    "<li>Un inventaire des incriminations, puis l'abrogation de ce"
+                    "<li>Un audit des infractions en vigueur, puis l'abrogation de ce"
                     " qui relève du contrat, de la sanction administrative ou de"
                     " rien.</li>"
                     "<li>Des moyens portés au niveau européen, dans une loi de"
@@ -127,10 +131,10 @@ def corps() -> str:
         section(
             "Comment on y arrive",
             gestes(
-                "<strong>On compte.</strong> Un inventaire public des incriminations,"
-                " des stocks d'affaires et des peines en attente, publié tous les"
-                " trimestres, juridiction par juridiction. Ce qui n'est pas mesuré"
-                " n'est jamais corrigé.",
+                "<strong>On compte.</strong> Un audit public des infractions en"
+                " vigueur ; les stocks d'affaires et de peines en attente publiés"
+                " tous les trimestres, juridiction par juridiction. Ce qui n'est pas"
+                " mesuré n'est jamais corrigé.",
                 "<strong>On retire.</strong> Ce qui n'a rien à faire devant un juge"
                 " pénal en sort : contraventions de pure forme, délits d'opinion,"
                 " obligations sans victime. Le juge retrouve du temps pour ce qui"

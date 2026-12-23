@@ -7,8 +7,8 @@ from ..gabarit import (
 
 TITRE = "Prison et peines"
 DESCRIPTION = (
-    "Plus de 86 000 détenus pour 63 000 places, une condamnation européenne"
-    " restée sans effet depuis 2020, 120 € par jour et par personne : l'état"
+    "Près de 91 000 détenus pour 63 500 places, une condamnation européenne"
+    " restée sans effet depuis 2020, 126 € par jour et par personne : l'état"
     " des prisons françaises et la réforme que nous proposons."
 )
 
@@ -35,14 +35,15 @@ def corps() -> str:
             "La surpopulation",
             "".join([
                 fiches("detenus", "places", "densite", "matelas"),
-                "<p>La densité carcérale globale approche 137 %, mais la moyenne"
+                "<p>La densité carcérale globale dépasse 143 %, mais la moyenne"
                 " trompe : les centres de détention et les maisons centrales, qui"
                 " accueillent les longues peines, fonctionnent en cellule"
                 " individuelle. La surpopulation est concentrée dans les maisons"
                 " d'arrêt, où sont détenus les prévenus — présumés innocents — et les"
                 " condamnés à de courtes peines. C'est là que la densité atteint"
                 " " + valeur("densite_maison_arret") + ", et là que des personnes"
-                " dorment au sol. Vingt-cinq établissements dépassent 200 %.</p>",
+                " dorment au sol. Quarante établissements ou quartiers"
+                " atteignent ou dépassent 200 %.</p>",
                 note(
                     "<p>Le " + valeur("cedh") + ", dans l'arrêt <em>J.M.B. et autres"
                     " c. France</em>, la Cour européenne des droits de l'homme a jugé"
@@ -51,8 +52,7 @@ def corps() -> str:
                     " des traitements inhumains ou dégradants — et a demandé à la"
                     " France d'adopter des mesures générales pour résorber la"
                     " surpopulation. Six ans plus tard, le nombre de personnes"
-                    " détenues a augmenté de plus de 15 %, et chaque mois bat le"
-                    " record du précédent.</p>",
+                    " détenues a augmenté de plus d'un quart.</p>",
                     genre="avertissement",
                 ),
                 carte(
@@ -75,7 +75,7 @@ def corps() -> str:
                 fiches("cout_detention", "cout_place", "recidive_1an",
                        "places_livrees"),
                 "<p>Une journée de détention coûte à la collectivité "
-                + valeur("cout_detention") + " par personne, soit plus de 40 000 €"
+                + valeur("cout_detention") + " par personne, soit près de 46 000 €"
                 " par an — davantage qu'une année d'études supérieures, davantage que"
                 " le salaire médian. Et " + valeur("recidive_1an") + " des"
                 " sortants sont recondamnés dans l'année qui suit leur"
@@ -113,16 +113,17 @@ def corps() -> str:
                     titre_demain="Une obligation de capacité, opposable",
                     demain=(
                         "<ul>"
-                        "<li>Publication mensuelle de la densité par établissement, et"
-                        " information du juge qui prononce.</li>"
+                        "<li>Une conséquence attachée à la densité, déjà publiée chaque"
+                        " mois par établissement, et portée à la connaissance du juge"
+                        " qui prononce.</li>"
                         "<li>Au-delà d'un seuil, obligation pour l'administration de"
                         " saisir le juge de l'application des peines des situations"
                         " aménageables : l'État choisit qui il libère selon des"
                         " critères de dangerosité, plutôt que de laisser la"
                         " surpopulation choisir à sa place.</li>"
                         "<li>Programme porté à environ 3 000 places nettes par"
-                        " an — ce que coûtent 800 M€ à " + CHIFFRES["cout_place"].valeur
-                        + " la place —, avec recours à la conception-réalisation et à"
+                        " an — 800 M€ de construction, à " + CHIFFRES["cout_place"].valeur
+                        + " la place, puis leur fonctionnement —, avec recours à la conception-réalisation et à"
                         " la gestion déléguée là où elle livre plus vite et moins"
                         " cher. La mesure se juge sur le coût complet publié"
                         " opération par opération, pas sur le principe.</li>"
@@ -136,7 +137,8 @@ def corps() -> str:
                         "<li>Une minorité de détenus travaille ou se forme.</li>"
                         "<li>Le suivi à la sortie dépend de services d'insertion"
                         " saturés.</li>"
-                        "<li>La récidive n'est plus mesurée sur cohorte récente.</li>"
+                        "<li>La récidive est mesurée à un an seulement, sans détail par"
+                        " établissement ni par type de peine.</li>"
                         "</ul>"
                     ),
                     titre_demain="Le travail, la formation, et la mesure",
@@ -148,9 +150,9 @@ def corps() -> str:
                         " un contrat de droit commun adapté.</li>"
                         "<li>Rémunération réelle, dont une part indemnise les parties"
                         " civiles et une part est bloquée jusqu'à la sortie.</li>"
-                        "<li>Publication annuelle du taux de recondamnation par"
-                        " établissement et par type de peine : la statistique de 2011"
-                        " doit redevenir une série.</li>"
+                        "<li>Extension à cinq ans de la mesure annuelle de la"
+                        " recondamnation, avec une ventilation par établissement et"
+                        " par type de peine.</li>"
                         "</ul>"
                     ),
                 ),

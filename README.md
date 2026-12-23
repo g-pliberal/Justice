@@ -13,7 +13,7 @@ Le site est en ligne à la racine de ce dépôt, servi par GitHub Pages :
 | Page | Ce qu'elle dit |
 | --- | --- |
 | `index.html` | L'affiche : le constat en quatre chiffres, la réforme en quatre engagements |
-| `etat-des-lieux.html` | Moyens, comparaison européenne, délais, les cinq lois qui font le droit en vigueur, la confiance |
+| `etat-des-lieux.html` | Moyens, comparaison européenne, délais, les six textes qui font le droit en vigueur, la confiance |
 | `penale.html` | L'inflation pénale, l'exécution des peines, et ce que nous proposons |
 | `prison.html` | Surpopulation, coût, récidive, et ce que nous proposons |
 | `civile.html` | Délais civils et prud'homaux, justice économique, petits litiges |
@@ -23,8 +23,8 @@ Le site est en ligne à la racine de ce dépôt, servi par GitHub Pages :
 
 ## Quatre principes de fabrication
 
-**Aucun chiffre sans source — ni sans publication, ni sans date.** Les nombres
-ne sont pas écrits dans le texte : ils sont déclarés dans
+**Aucun chiffre sans source — ni sans publication, ni sans date.** Les chiffres
+du constat sont déclarés dans
 `src/justice/chiffres.py` avec l'organisme qui les publie, **le titre exact de
 la publication** où ils se trouvent, l'année à laquelle ils se rapportent, la
 date à laquelle nous les y avons vérifiés, et ce qu'ils ne disent pas.

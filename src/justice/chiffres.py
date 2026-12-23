@@ -1,7 +1,7 @@
 """Les chiffres du site, et leur source.
 
-Un chiffre sans source est une opinion. Aucun nombre n'est écrit dans le texte
-des pages : il est déclaré ici, avec l'année à laquelle il se rapporte,
+Un chiffre sans source est une opinion. Les chiffres du constat ne sont pas
+écrits à la main dans les pages : chacun est déclaré ici, avec l'année à laquelle il se rapporte,
 l'organisme qui le publie, **le document précis** où il se trouve et la date à
 laquelle nous l'y avons vérifié, puis appelé par sa clé. La page « Sources »
 se construit ensuite toute seule, et un chiffre qu'on ajouterait sans source ne
@@ -32,7 +32,7 @@ from datetime import date
 from html import escape
 
 #: La date de la dernière campagne de vérification à la source.
-DERNIERE_VERIFICATION = "2026-09-21"
+DERNIERE_VERIFICATION = "2026-12-23"
 
 #: Au-delà de ce délai, un chiffre vérifié cesse de l'être et un test échoue.
 PEREMPTION_MOIS = 18
@@ -78,10 +78,10 @@ SOURCES: dict[str, Source] = {
         " consacrés à la justice, aux prisons et à l'exécution des peines.",
     ),
     "senat": Source(
-        "Sénat — rapports budgétaires",
+        "Sénat — rapports et avis budgétaires",
         "https://www.senat.fr/",
-        "Les rapports de la commission des finances sur la mission « Justice »"
-        " des lois de finances. Ils donnent, année après année, les crédits"
+        "Les rapports de la commission des finances et les avis de la commission"
+        " des lois sur la mission « Justice » des lois de finances. Ils donnent, année après année, les crédits"
         " réels et l'état d'avancement des programmes annoncés.",
     ),
     "insee": Source(
@@ -156,6 +156,8 @@ class Chiffre:
 
 
 V = DERNIERE_VERIFICATION
+#: La campagne précédente : la date que gardent les chiffres non rouverts depuis.
+V_SEPTEMBRE = "2026-09-21"
 
 CHIFFRES: dict[str, Chiffre] = {
     # -- les moyens ----------------------------------------------------------
@@ -171,7 +173,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "Rapport général sur le projet de loi de finances pour 2026 —"
         " mission « Justice », commission des finances du Sénat",
         "https://www.senat.fr/rap/l25-139-317/l25-139-317_mono.html",
-        V,
+        V_SEPTEMBRE,
     ),
     "budget_cible": Chiffre(
         "10,7 Md€",
@@ -186,7 +188,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "Rapport général sur le projet de loi de finances pour 2026 —"
         " mission « Justice », commission des finances du Sénat",
         "https://www.senat.fr/rap/l25-139-317/l25-139-317_mono.html",
-        V,
+        V_SEPTEMBRE,
     ),
     "pib": Chiffre(
         "2 991 Md€",
@@ -198,7 +200,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "insee", "2025",
         "Les comptes de la Nation en 2025, Insee Première n° 2105",
         "https://www.insee.fr/fr/statistiques/8996855",
-        V,
+        V_SEPTEMBRE,
     ),
     "part_pib": Chiffre(
         "environ 0,36 %",
@@ -212,19 +214,19 @@ CHIFFRES: dict[str, Chiffre] = {
         "Division des deux chiffres déclarés ci-dessus, faite dans le code du"
         " site",
         "https://github.com/g-pliberal/Justice/blob/main/src/justice/chiffres.py",
-        V,
+        V_SEPTEMBRE,
     ),
     "juges": Chiffre(
-        "11,1",
+        "11,3",
         "Juges pour 100 000 habitants",
         "Juges professionnels en France. La médiane des États du Conseil de"
-        " l'Europe est de 17,6. L'édition suivante du rapport, sur les données"
-        " 2025, paraît en décembre 2026 : ce chiffre est le plus proche de sa"
-        " péremption de tout le site.",
+        " l'Europe est de 17,6. L'édition 2026 du rapport, parue le 7 décembre,"
+        " porterait ces valeurs à 11,8 et 18,4 d'après la presse juridique :"
+        " l'écart ne se réduit pas, et le programme sera recalé sur elle.",
         "cepej", "données 2022",
         "Systèmes judiciaires européens — rapport d'évaluation de la CEPEJ,"
-        " édition 2024 (cycle d'évaluation 2024, données 2022)",
-        "https://www.coe.int/fr/web/cepej/evaluation-of-judicial-systems",
+        " édition 2024, partie 1, figure 3.4 (données 2022)",
+        "https://rm.coe.int/cepej-evaluation-report-part-1-en-/1680b272ac",
         V,
     ),
     "procureurs": Chiffre(
@@ -236,7 +238,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "Systèmes judiciaires européens — rapport d'évaluation de la CEPEJ,"
         " édition 2024 (cycle d'évaluation 2024, données 2022)",
         "https://www.coe.int/fr/web/cepej/evaluation-of-judicial-systems",
-        V,
+        V_SEPTEMBRE,
     ),
     "magistrats": Chiffre(
         "environ 9 800",
@@ -261,39 +263,41 @@ CHIFFRES: dict[str, Chiffre] = {
         "Rapport général sur le projet de loi de finances pour 2026 —"
         " mission « Justice », commission des finances du Sénat",
         "https://www.senat.fr/rap/l25-139-317/l25-139-317_mono.html",
-        V,
+        V_SEPTEMBRE,
     ),
     # -- les délais ----------------------------------------------------------
     "delai_civil": Chiffre(
-        "environ 14 mois",
+        "près de 8 mois",
         "Une affaire civile en première instance",
-        "Durée moyenne des affaires civiles terminées devant les tribunaux"
-        " judiciaires. La moyenne masque des écarts considérables d'un"
-        " contentieux et d'une juridiction à l'autre.",
-        "justice", "2023",
-        "Références statistiques Justice, chapitre « La justice civile »",
-        "",
-        "",
+        "7,9 mois en moyenne devant les tribunaux judiciaires, hors divorces et"
+        " autres ruptures d'union. Un quart des affaires dépasse 8,7 mois ; la"
+        " moitié se termine en moins de 4,4 mois.",
+        "justice", "2024",
+        "Références statistiques Justice, édition 2025, chapitre 4",
+        "https://www.justice.gouv.fr/sites/default/files/2026-01/RSJ2025%20chapitre%204.pdf",
+        V,
     ),
     "delai_appel": Chiffre(
-        "environ 16 mois",
+        "près de 14 mois",
         "Puis l'appel",
-        "Durée moyenne d'une procédure civile devant une cour d'appel, qui"
+        "13,7 mois en moyenne devant une cour d'appel, fond et référés"
+        " confondus, et 17,1 mois pour les seules affaires au fond. Ce délai"
         " s'ajoute à la première instance.",
-        "justice", "2023",
-        "Références statistiques Justice, chapitre « La justice civile »",
-        "",
-        "",
+        "justice", "2024",
+        "Références statistiques Justice, édition 2025, chapitre 4",
+        "https://www.justice.gouv.fr/sites/default/files/2026-01/RSJ2025%20chapitre%204.pdf",
+        V,
     ),
     "delai_prudhommes": Chiffre(
-        "plus de 15 mois",
+        "près de 16 mois",
         "Un litige prud'homal",
-        "Durée moyenne devant un conseil de prud'hommes, hors référé — et près"
-        " de six décisions sur dix y sont frappées d'appel.",
-        "justice", "2023",
-        "Références statistiques Justice, chapitre « La justice civile »",
-        "",
-        "",
+        "15,8 mois en moyenne devant un conseil de prud'hommes, hors référé —"
+        " et plus de six jugements au fond sur dix y sont frappés d'appel"
+        " (62,3 % en 2023).",
+        "justice", "2024",
+        "Références statistiques Justice, édition 2025, chapitre 4",
+        "https://www.justice.gouv.fr/sites/default/files/2026-01/RSJ2025%20chapitre%204.pdf",
+        V,
     ),
     "delai_instruction": Chiffre(
         "environ 3 ans",
@@ -343,7 +347,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "Références statistiques Justice, édition 2024, chapitre 12"
         " « L'exécution et l'application des peines »",
         "https://www.justice.gouv.fr/sites/default/files/2024-12/RSJ2024%20Chapitre%2012.pdf",
-        V,
+        V_SEPTEMBRE,
     ),
     "execution_5ans": Chiffre(
         "90 à 92 %",
@@ -355,7 +359,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "Références statistiques Justice, édition 2024, chapitre 12"
         " « L'exécution et l'application des peines »",
         "https://www.justice.gouv.fr/sites/default/files/2024-12/RSJ2024%20Chapitre%2012.pdf",
-        V,
+        V_SEPTEMBRE,
     ),
     "peines_perdues": Chiffre(
         "8 à 10 %",
@@ -369,7 +373,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "Complément à 100 du taux publié par le ministère, calculé dans le"
         " code du site",
         "https://github.com/g-pliberal/Justice/blob/main/src/justice/chiffres.py",
-        V,
+        V_SEPTEMBRE,
     ),
     "recidive": Chiffre(
         "59 %",
@@ -400,83 +404,83 @@ CHIFFRES: dict[str, Chiffre] = {
         " évolutions contrastées en lien avec la crise sanitaire », Infos"
         " rapides Justice n° 27, SSER",
         "https://www.justice.gouv.fr/sites/default/files/2025-04/Infos_Rapides_Justice_n27.pdf",
-        V,
+        V_SEPTEMBRE,
     ),
     "incriminations": Chiffre(
-        "plus de 10 000",
+        "plus de 17 000",
         "Infractions pénales en vigueur",
-        "Estimation courante du nombre d'incriminations, réparties entre le"
-        " code pénal et plusieurs dizaines d'autres codes. Aucune"
-        " administration n'en tient le compte exact, et nous ne connaissons"
-        " aucun dénombrement officiel : c'est l'un des rares chiffres de ce"
-        " site que nous ne pouvons pas sourcer, et nous l'écrivons.",
-        "justice", "estimation, non sourcée",
-        "Aucune publication ne fait autorité : estimation reprise de la"
-        " doctrine et des rapports parlementaires, citée ici comme telle",
-        "",
-        "",
+        "Nombre d'entrées de la nomenclature NATINF, que le ministère publie et"
+        " met à jour chaque trimestre : 17 239 en octobre 2026, d'après"
+        " natinfo.app, un site indépendant qui exploite ce fichier. Elle va du"
+        " crime à la contravention et compte séparément les variantes d'une même"
+        " infraction : c'est un nombre de cas prévus par les textes, pas"
+        " d'interdits distincts.",
+        "justice", "octobre 2026",
+        "Liste des infractions en vigueur de la nomenclature NATINF, direction"
+        " des affaires criminelles et des grâces",
+        "https://www.justice.gouv.fr/documentation/ressources/liste-infractions-vigueur-nomenclature-natinf",
+        V,
     ),
     # -- la prison -----------------------------------------------------------
     "detenus": Chiffre(
-        "plus de 86 000",
+        "près de 91 000",
         "Personnes détenues",
-        "86 645 personnes détenues au 1er février 2026, record battu de mois"
-        " en mois depuis : l'effectif approchait 89 500 au 1er juillet 2026."
-        " Les chiffres de cette section sont tous pris à la même date, pour"
+        "90 937 personnes détenues au 1er octobre 2026, soit 7,2 % de plus en un"
+        " an. Les chiffres de cette section sont tous pris à la même date, pour"
         " qu'ils se rapportent les uns aux autres.",
-        "penitentiaire", "1er février 2026",
-        "Statistique mensuelle de la population détenue et écrouée en France,"
-        " au 1er février 2026",
-        "",
+        "penitentiaire", "1er octobre 2026",
+        "Statistique des établissements et des personnes écrouées en France,"
+        " au 1er octobre 2026",
+        "https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01102026.pdf",
         V,
     ),
     "places": Chiffre(
-        "environ 63 300",
+        "environ 63 500",
         "Places opérationnelles",
-        "Capacité réelle des établissements pénitentiaires au 1er février"
-        " 2026, cellules indisponibles déduites. L'écart avec l'effectif"
-        " détenu — plus de 23 000 personnes — est le nombre de places qui"
-        " manquent.",
-        "penitentiaire", "1er février 2026",
-        "Statistique mensuelle de la population détenue et écrouée en France,"
-        " au 1er février 2026",
-        "",
+        "63 452 places au 1er octobre 2026, cellules indisponibles déduites."
+        " L'écart avec l'effectif détenu — 27 485 personnes — est le nombre de"
+        " places qui manquent.",
+        "penitentiaire", "1er octobre 2026",
+        "Statistique des établissements et des personnes écrouées en France,"
+        " au 1er octobre 2026",
+        "https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01102026.pdf",
         V,
     ),
     "densite": Chiffre(
-        "près de 137 %",
+        "plus de 143 %",
         "Densité carcérale",
-        "Rapport des détenus aux places sur l'ensemble du parc au 1er février"
-        " 2026. Vingt-cinq établissements dépassent 200 %.",
-        "penitentiaire", "1er février 2026",
-        "Statistique mensuelle de la population détenue et écrouée en France,"
-        " au 1er février 2026",
-        "",
+        "Rapport des détenus aux places au 1er octobre 2026, hors places pour"
+        " mineurs. Quarante établissements ou quartiers atteignent ou dépassent"
+        " 200 %.",
+        "penitentiaire", "1er octobre 2026",
+        "Statistique des établissements et des personnes écrouées en France,"
+        " au 1er octobre 2026",
+        "https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01102026.pdf",
         V,
     ),
     "densite_maison_arret": Chiffre(
-        "plus de 170 %",
+        "178 %",
         "Densité en maison d'arrêt",
         "Là où sont détenus les prévenus — présumés innocents — et les"
         " condamnés à de courtes peines. C'est la densité qui compte : la"
         " moyenne du parc est tirée vers le bas par les établissements pour"
         " peine, qui fonctionnent en cellule individuelle.",
-        "penitentiaire", "1er février 2026",
-        "Statistique mensuelle de la population détenue et écrouée en France,"
-        " au 1er février 2026",
-        "",
+        "penitentiaire", "1er octobre 2026",
+        "Statistique des établissements et des personnes écrouées en France,"
+        " au 1er octobre 2026",
+        "https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01102026.pdf",
         V,
     ),
     "matelas": Chiffre(
-        "plus de 6 500",
+        "près de 9 000",
         "Matelas au sol",
-        "6 596 personnes détenues dormaient sur un matelas posé à même le sol"
-        " au 1er février 2026, faute de lit. Le chiffre est publié avec la"
-        " statistique mensuelle, et il a plus que doublé en cinq ans.",
-        "penitentiaire", "1er février 2026",
-        "Statistique mensuelle de la population détenue et écrouée en France,"
-        " au 1er février 2026",
-        "",
+        "8 959 personnes détenues dormaient sur un matelas posé à même le sol"
+        " au 1er octobre 2026, faute de lit, contre 5 895 un an plus tôt :"
+        " 52 % de plus.",
+        "penitentiaire", "1er octobre 2026",
+        "Statistique des établissements et des personnes écrouées en France,"
+        " au 1er octobre 2026",
+        "https://www.justice.gouv.fr/sites/default/files/2026-11/statistique_etablissements_personnes_ecrouees_01102026.pdf",
         V,
     ),
     "cedh": Chiffre(
@@ -485,7 +489,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "Arrêt J.M.B. et autres c. France : la Cour européenne des droits de"
         " l'homme juge les conditions de détention contraires à l'article 3 de"
         " la Convention et demande à la France de résorber la surpopulation."
-        " Six ans après, l'effectif détenu a augmenté de plus de 15 %.",
+        " Six ans après, l'effectif détenu a augmenté de plus d'un quart.",
         "cedh", "2020",
         "J.M.B. et autres c. France, requêtes n° 9671/15 et 31 autres,"
         " arrêt du 30 janvier 2020",
@@ -493,14 +497,16 @@ CHIFFRES: dict[str, Chiffre] = {
         "",
     ),
     "cout_detention": Chiffre(
-        "de l'ordre de 120 €",
+        "environ 126 €",
         "Coût d'une journée de détention",
-        "Coût moyen par personne détenue et par jour, tous régimes confondus —"
-        " soit plus de 40 000 € par an et par place occupée.",
-        "comptes", "2023",
-        "Rapports de la Cour des comptes sur l'administration pénitentiaire",
-        "",
-        "",
+        "Coût moyen par personne détenue et par jour, tous établissements"
+        " confondus — soit 45 990 € par an. C'est aussi l'hypothèse qui chiffre"
+        " le fonctionnement des places nouvelles de notre programme.",
+        "senat", "avis de novembre 2026",
+        "Avis sur le projet de loi de finances pour 2027 — programme"
+        " « Administration pénitentiaire », commission des lois du Sénat",
+        "https://www.senat.fr/rap/a26-162-6/a26-162-6-syn.pdf",
+        V,
     ),
     "cout_place": Chiffre(
         "environ 270 000 €",
@@ -513,19 +519,19 @@ CHIFFRES: dict[str, Chiffre] = {
         "Cour des comptes, « Le plan 15 000 places de prison : une ambition"
         " forte, une concrétisation laborieuse »",
         "https://www.ccomptes.fr/fr/publications/le-plan-15000-places-de-prison-une-ambition-forte-une-concretisation-laborieuse",
-        V,
+        V_SEPTEMBRE,
     ),
     "places_livrees": Chiffre(
-        "5 411 sur 15 000",
+        "6 111 sur 15 000",
         "Places de prison livrées",
-        "Places nettes livrées au titre du « plan 15 000 » à l'automne 2026,"
-        " soit 36 % de la cible neuf ans après son lancement — et 30 % de la"
-        " cible révisée à 18 000. Un programme de construction s'apprécie aux"
-        " places livrées, pas aux places annoncées.",
-        "senat", "2026",
-        "Rapport général sur le projet de loi de finances pour 2026 —"
-        " mission « Justice », commission des finances du Sénat",
-        "https://www.senat.fr/rap/l25-139-317/l25-139-317_mono.html",
+        "Places nettes livrées au titre du « plan 15 000 », d'après le bilan"
+        " dressé en novembre 2026, soit 41 % de la cible neuf ans après son"
+        " lancement. Un programme de construction s'apprécie aux places livrées,"
+        " pas aux places annoncées.",
+        "senat", "novembre 2026",
+        "Avis sur le projet de loi de finances pour 2027 — programme"
+        " « Administration pénitentiaire », commission des lois du Sénat",
+        "https://www.senat.fr/rap/a26-162-6/a26-162-6-syn.pdf",
         V,
     ),
     # -- le civil et l'économique -------------------------------------------
