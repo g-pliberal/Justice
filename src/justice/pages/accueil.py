@@ -47,10 +47,10 @@ def corps() -> str:
 
         engagements((
             (
-                "17,6",
+                "18,4",
                 "Autant de juges par habitant que la médiane européenne, en dix ans.",
-                "La France compte 11,3 juges professionnels pour 100 000 habitants"
-                " et 3,2 procureurs, contre 17,6 et 11,1 pour la médiane des États"
+                "La France compte 11,8 juges professionnels pour 100 000 habitants"
+                " et 3,4 procureurs, contre 18,4 et 11,8 pour la médiane des États"
                 " du Conseil de l'Europe. Ces comptages ne retiennent pas les juges"
                 " non professionnels — consulaires, prud'homaux — et les systèmes"
                 " ne répartissent pas les mêmes tâches entre le juge et le greffe :"

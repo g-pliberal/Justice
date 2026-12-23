@@ -259,6 +259,17 @@ class Programme(unittest.TestCase):
         attendu = f"{programme.total_recurrent() / 1000:.1f}".replace(".", ",")
         self.assertIn(f"<strong>{attendu} Md€</strong>", self.page)
 
+    def test_la_cible_de_magistrats_suit_la_comparaison_europeenne(self):
+        """Les taux du calcul sont ceux que le constat affiche."""
+        taux = sum(float(CHIFFRES[cle].valeur.replace(",", "."))
+                   for cle in ("juges", "procureurs"))
+        self.assertAlmostEqual(programme.MAGISTRATS_FRANCE, taux)
+        for magistrats, texte in ((programme.MAGISTRATS_MEDIANE, "20 900"),
+                                  (programme.MAGISTRATS_FRANCE, "10 500")):
+            attendu = round(magistrats * programme.POPULATION_100K, -2)
+            self.assertEqual(f"{attendu:,.0f}".replace(",", " "), texte)
+            self.assertIn(texte, self.page)
+
     def test_les_places_de_prison_comptent_leur_fonctionnement(self):
         """Une place se construit une fois et se paie tous les ans.
 

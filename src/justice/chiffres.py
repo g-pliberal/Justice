@@ -84,6 +84,13 @@ SOURCES: dict[str, Source] = {
         " des lois sur la mission « Justice » des lois de finances. Ils donnent, année après année, les crédits"
         " réels et l'état d'avancement des programmes annoncés.",
     ),
+    "budget": Source(
+        "Gouvernement — annexes budgétaires",
+        "https://www.budget.gouv.fr/",
+        "Les projets annuels de performances annexés aux projets de loi de"
+        " finances : ce que l'État demande, mission par mission, et à quoi il"
+        " le destine.",
+    ),
     "insee": Source(
         "Insee — comptes nationaux",
         "https://www.insee.fr/fr/statistiques/8996855",
@@ -162,28 +169,30 @@ V_SEPTEMBRE = "2026-09-21"
 CHIFFRES: dict[str, Chiffre] = {
     # -- les moyens ----------------------------------------------------------
     "budget": Chiffre(
-        "10,6 Md€",
+        "11,0 Md€",
         "Budget de la justice",
         "Crédits de paiement de la mission « Justice » au projet de loi de"
-        " finances pour 2026, hors contribution au compte d'affectation"
-        " spéciale « Pensions » : 10 629 M€. Pensions comprises, la mission"
-        " pèse 13 055 M€ — tout le site raisonne hors pensions, et le dit"
-        " chaque fois qu'il cite ce périmètre.",
-        "senat", "2026",
-        "Rapport général sur le projet de loi de finances pour 2026 —"
-        " mission « Justice », commission des finances du Sénat",
-        "https://www.senat.fr/rap/l25-139-317/l25-139-317_mono.html",
-        V_SEPTEMBRE,
+        " finances pour 2027, hors contribution au compte d'affectation"
+        " spéciale « Pensions » : 10 964 M€, dont 5 516 M€ de salaires. Pensions"
+        " comprises, la mission pèse 13 432 M€ — tout le site raisonne hors"
+        " pensions, et le dit chaque fois qu'il cite ce périmètre. Le budget a"
+        " été adopté le 18 décembre 2026 ; nous citons le projet, dont les"
+        " montants définitifs peuvent s'écarter légèrement.",
+        "budget", "projet de loi pour 2027",
+        "Projet annuel de performances de la mission « Justice », annexe au projet"
+        " de loi de finances pour 2027",
+        "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1128243/file/PAP%202027%20-%20Justice.pdf",
+        V,
     ),
     "budget_cible": Chiffre(
         "10,7 Md€",
         "La cible pour 2027",
         "Trajectoire fixée par la loi n° 2023-1059 du 20 novembre 2023"
         " d'orientation et de programmation du ministère de la justice"
-        " 2023-2027 : 10 691 M€ hors pensions, à périmètre constant. Le budget"
-        " 2026 en est à 62 M€ près : sur les crédits, la trajectoire est"
-        " à peu près tenue. C'est sur les effectifs et les places de prison"
-        " qu'elle ne l'est pas.",
+        " 2023-2027 : 10 691 M€ hors pensions. Le projet de budget pour 2027"
+        " la dépasse : le Gouvernement l'établit à 312 M€ au-dessus de l'annuité"
+        " votée, sur un périmètre qui a légèrement bougé depuis. C'est sur les"
+        " places de prison que le compte n'y est pas.",
         "senat", "2027",
         "Rapport général sur le projet de loi de finances pour 2026 —"
         " mission « Justice », commission des finances du Sénat",
@@ -203,67 +212,69 @@ CHIFFRES: dict[str, Chiffre] = {
         V_SEPTEMBRE,
     ),
     "part_pib": Chiffre(
-        "environ 0,36 %",
+        "environ 0,37 %",
         "Part du PIB",
-        "Budget de la mission « Justice » hors pensions rapporté au PIB :"
-        " 10,63 ÷ 2 991. Pensions comprises, la part atteint 0,44 %. Les"
-        " comparaisons internationales de budget ne retiennent pas toutes le"
-        " même périmètre, et la France y inclut ses prisons quand d'autres"
-        " États ne le font pas.",
-        "calcul", "2026",
+        "Budget 2027 de la mission « Justice » hors pensions rapporté au dernier"
+        " PIB annuel publié, celui de 2025 : 10,96 ÷ 2 991. Pensions comprises,"
+        " 0,45 %. Rapportée au PIB de 2027, encore inconnu, la part serait un"
+        " peu plus basse. Les comparaisons internationales de budget ne"
+        " retiennent pas toutes le même périmètre, et la France y inclut ses"
+        " prisons quand d'autres États ne le font pas.",
+        "calcul", "budget 2027, PIB 2025",
         "Division des deux chiffres déclarés ci-dessus, faite dans le code du"
         " site",
         "https://github.com/g-pliberal/Justice/blob/main/src/justice/chiffres.py",
-        V_SEPTEMBRE,
-    ),
-    "juges": Chiffre(
-        "11,3",
-        "Juges pour 100 000 habitants",
-        "Juges professionnels en France. La médiane des États du Conseil de"
-        " l'Europe est de 17,6. L'édition 2026 du rapport, parue le 7 décembre,"
-        " porterait ces valeurs à 11,8 et 18,4 d'après la presse juridique :"
-        " l'écart ne se réduit pas, et le programme sera recalé sur elle.",
-        "cepej", "données 2022",
-        "Systèmes judiciaires européens — rapport d'évaluation de la CEPEJ,"
-        " édition 2024, partie 1, figure 3.4 (données 2022)",
-        "https://rm.coe.int/cepej-evaluation-report-part-1-en-/1680b272ac",
         V,
     ),
-    "procureurs": Chiffre(
-        "3,2",
-        "Procureurs pour 100 000 habitants",
-        "France. La médiane des États du Conseil de l'Europe est de 11,1 :"
-        " c'est l'écart le plus large de tout le tableau européen.",
-        "cepej", "données 2022",
+    "juges": Chiffre(
+        "11,8",
+        "Juges pour 100 000 habitants",
+        "Juges professionnels en France, juges administratifs compris. La médiane"
+        " des États du Conseil de l'Europe est de 18,4. L'édition précédente"
+        " donnait 11,3 et 17,6 : la France progresse, l'Europe aussi, et l'écart"
+        " ne se réduit pas.",
+        "cepej", "édition 2026",
         "Systèmes judiciaires européens — rapport d'évaluation de la CEPEJ,"
-        " édition 2024 (cycle d'évaluation 2024, données 2022)",
-        "https://www.coe.int/fr/web/cepej/evaluation-of-judicial-systems",
-        V_SEPTEMBRE,
+        " édition 2026, d'après le compte rendu d'Actu-Juridique du 7 décembre"
+        " 2026",
+        "https://www.actu-juridique.fr/justice/justice-justice/rapport-cepej-la-france-en-tres-legere-progression-mais-toujours-a-la-traine/",
+        "",
+    ),
+    "procureurs": Chiffre(
+        "3,4",
+        "Procureurs pour 100 000 habitants",
+        "France, hors délégués du procureur. La médiane des États du Conseil de"
+        " l'Europe est de 11,8 : près de trois fois et demie plus.",
+        "cepej", "édition 2026",
+        "Systèmes judiciaires européens — rapport d'évaluation de la CEPEJ,"
+        " édition 2026, d'après le compte rendu d'Actu-Juridique du 7 décembre"
+        " 2026",
+        "https://www.actu-juridique.fr/justice/justice-justice/rapport-cepej-la-france-en-tres-legere-progression-mais-toujours-a-la-traine/",
+        "",
     ),
     "magistrats": Chiffre(
-        "environ 9 800",
-        "Magistrats en fonction",
-        "Magistrats du siège et du parquet, toutes juridictions judiciaires"
-        " confondues. L'effectif budgétaire et l'effectif réellement en poste"
-        " ne coïncident pas : les postes vacants se comptent par centaines.",
-        "justice", "2025",
-        "Chiffres clés de la Justice, édition annuelle",
-        "",
-        "",
+        "environ 10 000",
+        "Magistrats judiciaires",
+        "9 989 équivalents temps plein au 31 décembre 2024, siège et parquet"
+        " confondus. Les juges administratifs, que la CEPEJ compte avec les"
+        " autres, n'y sont pas.",
+        "justice", "fin 2024",
+        "Références statistiques Justice, édition 2025, chapitre 1, tableau 3",
+        "https://www.justice.gouv.fr/sites/default/files/2026-01/RSJ2025%20chapitre%201.pdf",
+        V,
     ),
     "recrutements": Chiffre(
         "+1 500 magistrats",
         "Recrutements programmés",
         "Et +1 800 greffiers d'ici 2027, prévus par la loi de programmation du"
-        " 20 novembre 2023. Le budget 2026 crée 286 emplois de magistrat et"
-        " 342 de greffier : au rythme voté, la cible suppose que rien ne"
-        " ralentisse. La promesse porte d'ailleurs sur les recrutements, pas"
-        " sur les effectifs en poste : les départs s'en déduisent.",
+        " 20 novembre 2023. Le projet de budget pour 2027 crée 287 emplois de"
+        " magistrat et 334 de greffier, et le ministère estime que la cible sera"
+        " atteinte fin 2027.",
         "senat", "2023-2027",
-        "Rapport général sur le projet de loi de finances pour 2026 —"
+        "Rapport général sur le projet de loi de finances pour 2027 —"
         " mission « Justice », commission des finances du Sénat",
-        "https://www.senat.fr/rap/l25-139-317/l25-139-317_mono.html",
-        V_SEPTEMBRE,
+        "https://www.senat.fr/rap/l26-156-318/l26-156-318_mono.html",
+        V,
     ),
     # -- les délais ----------------------------------------------------------
     "delai_civil": Chiffre(
@@ -558,15 +569,17 @@ CHIFFRES: dict[str, Chiffre] = {
         "",
     ),
     "confiance": Chiffre(
-        "environ 1 sur 2",
+        "45 %",
         "Français qui font confiance à la justice",
-        "Part des personnes interrogées déclarant faire confiance à"
-        " l'institution judiciaire. Le chiffre varie d'une vague à l'autre ;"
-        " sa stabilité à ce niveau, elle, ne varie pas.",
-        "cevipof", "2024-2025",
-        "Baromètre de la confiance politique du CEVIPOF, vague annuelle",
-        "",
-        "",
+        "Part des personnes interrogées déclarant faire confiance à la justice en"
+        " janvier 2026, après 44 % en février 2023. Depuis 2012, elle n'a dépassé"
+        " la moitié que deux fois, en 2015 et en juin 2022.",
+        "cevipof", "janvier 2026",
+        "Guillaume Farde, « La confiance police-justice-population en 2026 :"
+        " l'aggravation des fractures », note de recherche du CEVIPOF, octobre"
+        " 2026 (Baromètre de la confiance politique, vague 17)",
+        "https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/NoteBCP_GF_ConfianceJustice_oct2026_VF.pdf",
+        V,
     ),
 }
 
