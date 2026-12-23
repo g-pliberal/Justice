@@ -259,6 +259,18 @@ class Programme(unittest.TestCase):
         attendu = f"{programme.total_recurrent() / 1000:.1f}".replace(".", ",")
         self.assertIn(f"<strong>{attendu} Md€</strong>", self.page)
 
+    def test_les_places_de_prison_comptent_leur_fonctionnement(self):
+        """Une place se construit une fois et se paie tous les ans.
+
+        La deuxième version de cette page chiffrait la construction et oubliait
+        le fonctionnement : la somme était juste, et le total faux.
+        """
+        attendu = programme.PLACES_NOUVELLES * programme.COUT_DETENU_AN / 1e6
+        self.assertAlmostEqual(programme.FONCTIONNEMENT_PRISON, attendu, delta=10)
+        self.assertGreaterEqual(
+            programme.COUTS[14].recurrent,
+            programme.INVESTISSEMENT_PRISON + programme.FONCTIONNEMENT_PRISON)
+
     def test_les_couts_annonces_paraissent_sous_les_mesures(self):
         """Le libellé lu par un humain doit être celui que compte la machine."""
         for rang, cout in programme.COUTS.items():

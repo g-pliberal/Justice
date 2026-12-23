@@ -7,8 +7,8 @@ from ..gabarit import (
 
 TITRE = "Justice civile et économique"
 DESCRIPTION = (
-    "Quatorze mois pour un jugement civil, seize de plus en appel, près de six"
-    " décisions prud'homales sur dix frappées d'appel : l'état de la justice des"
+    "Près de huit mois en moyenne pour un jugement civil, près de quatorze de"
+    " plus en appel, plus de six jugements prud'homaux sur dix frappés d'appel : l'état de la justice des"
     " contrats et du quotidien, et la réforme libérale que nous proposons."
 )
 
@@ -48,8 +48,7 @@ def corps() -> str:
                 " alors sur le papier, et pas dans la vie.</p>",
                 carte(
                     "<h3>Ce qui a déjà été tenté</h3>"
-                    "<p>Le décret du 29 juillet 2023, pris en application de la loi de"
-                    " 2023, a créé l'audience de règlement amiable et la césure du"
+                    "<p>Le décret du 29 juillet 2023 a créé l'audience de règlement amiable et la césure du"
                     " procès civil : le juge peut convoquer les parties pour une"
                     " tentative de règlement, ou trancher d'abord le principe et"
                     " renvoyer le chiffrage. La médiation et la procédure"
@@ -97,10 +96,11 @@ def corps() -> str:
                     titre_aujourdhui="Un délai qui n'engage personne",
                     aujourdhui=(
                         "<ul>"
-                        "<li>Les délais sont une statistique interne, publiée avec"
-                        " retard et jamais par juridiction.</li>"
+                        "<li>Les délais sont publiés en moyenne nationale, et leur"
+                        " dépassement est sans conséquence.</li>"
                         "<li>L'indemnisation du délai déraisonnable existe, mais il"
-                        " faut la demander, la prouver et la plaider à Paris.</li>"
+                        " faut engager un second procès, contre l'État, et y"
+                        " démontrer une faute lourde ou un déni de justice.</li>"
                         "</ul>"
                     ),
                     titre_demain="Un délai garanti et opposable",
@@ -110,8 +110,8 @@ def corps() -> str:
                         " litiges simples, inscrits dans le code de l'organisation"
                         " judiciaire.</li>"
                         "<li>Au-delà, indemnisation forfaitaire de plein droit, sans"
-                        " faute à prouver, imputée sur le budget du ministère et"
-                        " non sur celui de la juridiction — qui n'y est pour"
+                        " faute à prouver, imputée sur une dotation distincte et"
+                        " non sur le budget de la juridiction — qui n'y est pour"
                         " rien.</li>"
                         "<li>Publication trimestrielle des délais par juridiction et"
                         " par contentieux, en données ouvertes.</li>"
@@ -147,10 +147,11 @@ def corps() -> str:
                 ),
                 encadre(
                     "<h3>Les décisions doivent être publiques</h3>"
-                    "<p>La loi du 23 mars 2019 a ouvert la publication en ligne de"
-                    " l'ensemble des décisions de justice, pseudonymisées ; le"
-                    " déploiement s'est fait par paliers, degré par degré et matière"
-                    " par matière. Il doit être achevé, en accès libre et"
+                    "<p>La loi du 7 octobre 2016, réécrite par celle du 23 mars 2019, a"
+                " ouvert la publication en ligne des décisions de justice,"
+                " pseudonymisées ; le déploiement se fait par paliers, selon un"
+                " calendrier fixé en 2021 et repoussé plusieurs fois depuis. Il doit"
+                " être achevé, en accès libre et"
                     " réutilisable.</p>"
                     "<p>La raison est libérale avant d'être technique : un justiciable"
                     " qui peut savoir ce que les tribunaux décident dans des affaires"

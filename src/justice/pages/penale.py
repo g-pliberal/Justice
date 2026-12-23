@@ -7,7 +7,7 @@ from ..gabarit import (
 
 TITRE = "Justice pénale"
 DESCRIPTION = (
-    "Plus de 10 000 infractions en vigueur, près d'une peine ferme sur dix"
+    "Plus de 17 000 infractions en vigueur, près d'une peine ferme sur dix"
     " jamais exécutée : l'état du droit pénal français, et la réforme"
     " libérale — punir moins de choses, et les punir sûrement."
 )
@@ -35,14 +35,24 @@ def corps() -> str:
             "".join([
                 fiches("incriminations", "reponse_penale", "classement_auteur",
                        "delai_instruction"),
-                "<p>Personne ne sait combien d'infractions sont en vigueur en France."
-                " Les estimations courantes dépassent dix mille, réparties entre le"
-                " code pénal et des dizaines d'autres codes — la santé publique,"
-                " l'environnement, la consommation, les transports, l'urbanisme. Le"
-                " ministère lui-même ne publie pas d'inventaire. C'est un fait qui"
-                " devrait suffire : une société dont nul ne peut connaître la loi"
-                " pénale a cessé de remplir la première condition de l'État de"
-                " droit.</p>",
+                "<p>La nomenclature du ministère de la Justice recense "
+                + valeur("incriminations") + " infractions en vigueur, réparties"
+                " entre le code pénal et des dizaines d'autres codes — la santé"
+                " publique, l'environnement, la consommation, les transports,"
+                " l'urbanisme. La liste est publique et tenue à jour. Mais une liste"
+                " n'est pas un tri : elle ne dit pas quelles infractions font double"
+                " emploi, ni lesquelles ne sont jamais poursuivies. Une société où"
+                " nul ne peut connaître la loi pénale peine à remplir la première"
+                " condition de l'État de droit.</p>",
+                note(
+                    "<p><strong>Correction.</strong> Une version antérieure de cette"
+                    " page affirmait que le ministère ne publiait aucun inventaire"
+                    " des infractions et avançait « plus de 10 000 ». C'était faux :"
+                    " il publie la nomenclature NATINF, mise à jour chaque trimestre."
+                    " La mesure 5 a changé d'objet en conséquence : il s'agit"
+                    " d'auditer une liste existante, non de la créer.</p>",
+                    genre="vigilance",
+                ),
                 "<p>Cette inflation a une mécanique connue. Un fait divers survient,"
                 " une proposition de loi suit, une incrimination nouvelle est votée —"
                 " souvent redondante avec une incrimination existante — et les moyens"
@@ -114,27 +124,28 @@ def corps() -> str:
             "Ce que nous proposons",
             "".join([
                 confrontation(
-                    titre_aujourdhui="Un champ pénal qui s'étend sans inventaire",
+                    titre_aujourdhui="Un champ pénal qui s'étend sans tri",
                     aujourdhui=(
                         "<ul>"
-                        "<li>Aucune administration ne tient le compte des"
-                        " incriminations en vigueur.</li>"
+                        "<li>Une nomenclature de " + valeur("incriminations")
+                        + " infractions : une liste, pas un tri.</li>"
                         "<li>Des manquements purement administratifs — déclarations,"
                         " formalités, seuils — sont assortis de peines"
                         " correctionnelles.</li>"
-                        "<li>Chaque loi nouvelle ajoute, aucune ne retranche.</li>"
+                        "<li>Aucune règle n'oblige la loi qui ajoute à retrancher.</li>"
                         "</ul>"
                     ),
-                    titre_demain="Un inventaire, puis une règle de compensation",
+                    titre_demain="Un audit, puis une règle de compensation",
                     demain=(
                         "<ul>"
-                        "<li>Inventaire public et exhaustif des incriminations, publié"
-                        " et tenu à jour par le ministère de la Justice.</li>"
+                        "<li>Audit public de la nomenclature : doublons, infractions"
+                        " jamais poursuivies, candidates à l'abrogation.</li>"
                         "<li>Déclassement en sanction administrative ou en"
                         " responsabilité civile de ce qui ne porte atteinte ni aux"
                         " personnes, ni aux biens, ni aux libertés.</li>"
-                        "<li>Règle organique : aucune incrimination nouvelle sans"
-                        " abrogation d'une incrimination existante.</li>"
+                        "<li>Règle de procédure, portée par l'étude d'impact : un"
+                        " projet de loi qui crée une infraction en abroge une autre,"
+                        " ou motive spécialement l'exception.</li>"
                         "</ul>"
                     ),
                 ),

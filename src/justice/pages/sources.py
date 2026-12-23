@@ -120,7 +120,7 @@ def corps() -> str:
                     genre="avertissement",
                 ),
                 encadre(
-                    "<h3>Les quatre réserves que nous ferions si nous lisions ce site</h3>"
+                    "<h3>Les cinq réserves que nous ferions si nous lisions ce site</h3>"
                     "<ol class=\"serree\">"
                     "<li><strong>Les comparaisons européennes comparent des choses"
                     " différentes.</strong> Les systèmes judiciaires ne répartissent"
@@ -130,10 +130,10 @@ def corps() -> str:
                     " L'écart France-Europe est réel, son ampleur exacte se"
                     " discute.</li>"
                     "<li><strong>Les durées moyennes additionnent l'incomparable.</strong>"
-                    " Un divorce par consentement mutuel et une succession disputée"
-                    " comptent pour un dans la même moyenne. Les médianes par"
-                    " contentieux diraient mieux les choses ; elles ne sont pas"
-                    " publiées avec la même régularité.</li>"
+                    " Un bail impayé et une succession disputée"
+                    " comptent pour un dans la même moyenne. La moyenne de"
+                    " première instance laisse en outre de côté les divorces, dont la"
+                    " durée n'était pas disponible dans la dernière édition.</li>"
                     "<li><strong>Notre chiffre le plus frappant est le plus"
                     " vieux.</strong> Le seul suivi français de la récidive à cinq"
                     " ans porte sur les personnes libérées en 2002 et a été publié"
@@ -154,7 +154,7 @@ def corps() -> str:
                     "<li><strong>Nos chiffres de prison périment en un mois.</strong>"
                     " La population détenue est publiée mensuellement et bat son"
                     " record presque à chaque parution. Les chiffres de cette"
-                    " section sont tous pris au 1<sup>er</sup> février 2026, pour"
+                    " section sont tous pris au 1<sup>er</sup> octobre 2026, pour"
                     " qu'ils se rapportent les uns aux autres — l'effectif réel, à"
                     " la date où vous lisez, est plus élevé.</li>"
                     "</ol>"

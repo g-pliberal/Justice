@@ -51,6 +51,18 @@ class Cout:
     investissement: float = 0.0
 
 
+#: Les places nettes que la mesure 14 ouvre en dix ans.
+PLACES_NOUVELLES = 30_000
+#: Ce que coûte une personne détenue par an, en euros : Sénat, commission des
+#: lois, avis sur le projet de loi de finances pour 2027. C'est un coût moyen.
+COUT_DETENU_AN = 45_990
+#: La construction, en M€ par an.
+INVESTISSEMENT_PRISON = 800
+#: Le fonctionnement des places nouvelles, en M€ par an, arrondi à la dizaine.
+#: C'est un plafond : une partie de ceux qui les occuperont est déjà détenue, et
+#: déjà payée. Faute de coût marginal publié, on compte le plafond.
+FONCTIONNEMENT_PRISON = round(PLACES_NOUVELLES * COUT_DETENU_AN / 1e6, -1)
+
 #: Le coût de chaque mesure, par son rang. En millions d'euros courants 2026.
 COUTS: dict[int, Cout] = {
     1: Cout(1100, "1,1 Md€ par an à terme"),
@@ -66,7 +78,11 @@ COUTS: dict[int, Cout] = {
     11: Cout(0, "150 M€ par an pendant cinq ans, puis nul", transitoire=150),
     12: Cout(5, "moins de 5 M€ par an"),
     13: Cout(0, "nul"),
-    14: Cout(800, "environ 800 M€ par an d'investissement"),
+    14: Cout(
+        INVESTISSEMENT_PRISON + FONCTIONNEMENT_PRISON,
+        "environ 800 M€ par an d'investissement, et jusqu'à 1,4 Md€ par an de"
+        " fonctionnement à terme",
+    ),
     15: Cout(100, "100 M€ par an, partiellement compensés"),
     16: Cout(50, "environ 50 M€ par an, décroissants"),
     17: Cout(0, "50 M€ une fois, puis économie nette", investissement=50),
@@ -229,21 +245,25 @@ def corps() -> str:
 
         section("Le champ pénal", mesures(
             mesure(
-                5, "Inventorier les incriminations",
-                "<p>Recensement exhaustif et public des infractions en vigueur, tous"
-                " codes confondus, tenu à jour et publié. L'inventaire précède la"
-                " réforme : on ne réduit pas ce qu'on n'a pas compté. C'est aussi la"
-                " seule manière de sourcer un jour le seul chiffre de ce site que"
-                " nous ne savons pas sourcer.</p>",
+                5, "Faire le tri dans les infractions en vigueur",
+                "<p>Le ministère publie la liste des infractions en vigueur :"
+                " " + valeur("incriminations") + ", du crime à la contravention. Nous"
+                " en demandons l'audit public : doublons, infractions jamais"
+                " poursuivies, peines sans rapport avec la faute, et pour chacune le"
+                " nombre de poursuites et de condamnations. Il débouche sur une liste"
+                " d'abrogations soumise au Parlement.</p>",
                 porte="Décret et rapport annuel au Parlement", cout=COUTS[5].libelle,
-                objection="Un inventaire est un exercice bureaucratique coûteux dont"
-                " personne ne se servira, et qui sera périmé le jour de sa"
-                " publication.",
-                reponse="Il coûte quelques millions, soit le prix d'une demi-journée"
-                " de détention nationale, et il est la condition d'application de la"
-                " mesure 6 : on ne compense pas ce qu'on n'a pas compté. Quant à la"
-                " péremption, c'est un argument pour le tenir à jour en continu, ce"
-                " que la mesure prévoit, pas pour renoncer à le faire.",
+                objection="La liste existe déjà, le ministère la publie chaque"
+                " trimestre. Vous proposez un rapport de plus — et vous aviez"
+                " d'ailleurs écrit qu'elle n'existait pas.",
+                reponse="Nous l'avions écrit, et c'était faux : la première version de"
+                " cette mesure proposait de créer un inventaire que la nomenclature"
+                " NATINF fournit déjà. Ce qui manque n'est pas la liste, c'est le tri."
+                " Savoir qu'une infraction existe ne dit pas si elle a servi une"
+                " seule fois en dix ans, ni si une autre punit déjà la même chose."
+                " L'audit coûte quelques millions, et il donne à la mesure 6 de quoi"
+                " fonctionner : on n'abroge pas utilement ce qu'on n'a pas"
+                " évalué.",
             ),
             mesure(
                 6, "Aucune incrimination nouvelle sans abrogation",
@@ -287,8 +307,8 @@ def corps() -> str:
                 " l'environnement. Sortent : les obligations déclaratives, les défauts"
                 " de formalité, les franchissements de seuil sans dommage. Et une"
                 " sanction administrative n'est pas une absence de sanction — elle"
-                " tombe plus vite et plus sûrement qu'une correctionnelle dont le"
-                " parquet classera 60 % des dossiers.",
+                " peut tomber plus vite et plus sûrement qu'une poursuite"
+                " correctionnelle à l'issue incertaine.",
             ),
             mesure(
                 8, "Évaluer toute loi pénale au bout de trois ans",
@@ -396,10 +416,11 @@ def corps() -> str:
         section("La prison", mesures(
             mesure(
                 13, "Rendre la densité carcérale opposable",
-                "<p>Publication mensuelle par établissement, et obligation pour"
-                " l'administration, au-delà d'un seuil, de <em>saisir</em> le juge de"
-                " l'application des peines des situations aménageables au regard des"
-                " critères publiés. Le juge décide, et peut refuser. Sont exclues du"
+                "<p>La densité est déjà publiée chaque mois, établissement par"
+                " établissement ; elle n'emporte aucune conséquence. Nous lui en"
+                " donnons une : au-delà d'un seuil, l'administration a l'obligation"
+                " de <em>saisir</em> le juge de l'application des peines des"
+                " situations aménageables, au regard de critères publiés. Le juge décide, et peut refuser. Sont exclues du"
                 " dispositif les personnes condamnées pour atteinte aux personnes,"
                 " atteinte sexuelle, terrorisme ou criminalité organisée.</p>",
                 porte="Loi ordinaire", cout=COUTS[13].libelle,
@@ -418,8 +439,10 @@ def corps() -> str:
                 14, "Construire, et publier le coût complet",
                 "<p>Programme de construction porté à environ 3 000 places nettes par"
                 " an — à " + valeur("cout_place") + " la place nette constatée par la"
-                " Cour des comptes, c'est ce que coûtent 800 M€ par an. Recours à la"
-                " conception-réalisation et à la gestion déléguée lorsque le coût"
+                " Cour des comptes, c'est ce que coûtent 800 M€ par an. S'y ajoute ce"
+                " qu'il faut pour les faire vivre : à 45 990 € par personne détenue et"
+                " par an, 30 000 places représentent jusqu'à 1,4 Md€ par an. Recours à"
+                " la conception-réalisation et à la gestion déléguée lorsque le coût"
                 " complet publié — construction, exploitation, maintenance sur trente"
                 " ans — la donne gagnante. Le principe ne décide pas ; le coût"
                 " décide.</p>",
@@ -430,10 +453,12 @@ def corps() -> str:
                 " crédits à une machine qui ne livre pas ne produira rien.",
                 reponse="C'est la meilleure objection du programme, et elle est en"
                 " partie imparable : la contrainte est autant le foncier et"
-                " l'acceptabilité locale que le budget. Elle nous a conduits à deux"
-                " corrections. D'abord le montant : la version précédente prévoyait"
+                " l'acceptabilité locale que le budget, et 3 000 places nettes par an,"
+                " c'est plus de quatre fois le rythme tenu depuis 2017. Elle nous a"
+                " conduits à trois corrections. D'abord le montant : la version précédente prévoyait"
                 " 500 M€ par an, ce qui n'achète pas 2 000 places au coût réel et ne"
-                " rattrape donc même pas la croissance de l'effectif détenu. Ensuite"
+                " rattrape donc même pas la croissance de l'effectif détenu. Puis le"
+                " fonctionnement, que nous avions oublié de compter. Ensuite"
                 " la méthode : la mesure porte sur la publication du coût complet"
                 " opération par opération, seule manière connue de rendre les"
                 " dérapages visibles avant qu'ils soient acquis. Nous ne promettons"
@@ -463,7 +488,8 @@ def corps() -> str:
             mesure(
                 16, "Un délai de jugement garanti",
                 "<p>Douze mois en première instance civile, six pour les litiges"
-                " simples. Au-delà, indemnisation forfaitaire de plein droit, sans"
+                " simples. La moyenne est de 7,9 mois : la garantie vise les affaires"
+                " qui s'enlisent, pas celles qui vont déjà vite. Au-delà, indemnisation forfaitaire de plein droit, sans"
                 " faute à prouver, portée par une dotation distincte et non"
                 " fongible — elle ne se prélève pas sur les greffes dont dépend le"
                 " délai.</p>",
@@ -473,9 +499,9 @@ def corps() -> str:
                 " l'organisation judiciaire permet d'engager la responsabilité de"
                 " l'État pour délai déraisonnable. Vous proposez l'existant, et vous"
                 " financez les indemnités avec l'argent qui manque aux tribunaux.",
-                reponse="Il existe, et il est impraticable : il faut démontrer une"
-                " faute, saisir le tribunal judiciaire de Paris, et attendre — ce que"
-                " presque aucun justiciable ne fait. Nous renversons la charge et"
+                reponse="Il existe, et il est difficile à exercer : il faut engager un"
+                " second procès, contre l'État, et y démontrer une faute lourde ou un"
+                " déni de justice. Nous renversons la charge et"
                 " forfaitisons le montant : c'est la différence entre un droit et un"
                 " droit exerçable. Sur le financement, l'objection portait juste"
                 " contre notre première rédaction : l'indemnisation est désormais"
@@ -503,16 +529,21 @@ def corps() -> str:
             mesure(
                 18, "Achever l'ouverture des décisions de justice",
                 "<p>Publication intégrale, pseudonymisée, libre et réutilisable de"
-                " toutes les décisions, tous degrés et toutes matières, avec"
-                " calendrier public de déploiement et compte rendu annuel du retard."
+                " toutes les décisions, tous degrés et toutes matières. Un"
+                " calendrier existe depuis 2021 ; nous demandons qu'il tienne : aucune"
+                " échéance ne serait plus reportée sans que le ministre s'en explique"
+                " devant le Parlement."
                 " L'opacité profite à ceux qui plaident souvent, contre ceux qui"
                 " plaident une fois dans leur vie.</p>",
                 porte="Décret", cout=COUTS[18].libelle,
                 objection="La loi du 7 octobre 2016 et le décret du 29 juin 2020 l'ont"
                 " déjà prévu. Vous proposez d'appliquer une loi votée il y a dix ans.",
                 reponse="Oui — et c'est une mesure, parce que dix ans après le vote la"
-                " couverture reste partielle hors Cour de cassation et cours d'appel,"
-                " et qu'aucun calendrier public ne dit quand elle sera complète. Une"
+                " couverture reste partielle. L'arrêté du 28 avril 2021 a fixé un"
+                " calendrier, puis il a été modifié plusieurs fois : les décisions"
+                " pénales des cours d'appel, attendues fin 2025, le sont désormais"
+                " fin 2028. Nous écrivions ici qu'aucun calendrier n'existait ;"
+                " c'était inexact, le problème est qu'il recule. Une"
                 " part de ce programme consiste à faire ce qui a déjà été décidé :"
                 " nous préférons le dire ainsi plutôt que de déguiser l'exécution"
                 " d'une loi en innovation.",
@@ -570,7 +601,8 @@ def corps() -> str:
         section(
             "Le chiffrage",
             "".join([
-                "<p>Le programme est dominé par une seule dépense : des gens. Le"
+                "<p>Deux dépenses dominent le programme : des gens, et des places de"
+                " prison. Le"
                 " tableau ci-dessous n'est pas une estimation posée à côté des"
                 " mesures — c'est leur somme, calculée à la construction de la page."
                 " Chacune des vingt mesures est affectée à un poste et à un seul, et"
@@ -586,10 +618,17 @@ def corps() -> str:
                            " 110 000 € pour un magistrat et 65 000 € pour un"
                            " greffier, cible d'effectifs égale à la médiane"
                            " européenne rapportée à la population française, place"
-                           " de prison à 270 000 € d'après la Cour des comptes."
+                           " de prison à 270 000 € d'après la Cour des comptes,"
+                           " fonctionnement à 45 990 € par détenu et par an"
+                           " d'après le Sénat."
                            " Le détail du calcul est dans le code du site, et se"
                            " rediscute.",
                 ),
+                "<p>Le fonctionnement des places nouvelles est compté à son plafond,"
+                " jusqu'à 1,4 Md€ par an. Une partie de ceux qui les occuperont est"
+                " déjà détenue, et déjà payée : le surcoût réel sera inférieur, mais"
+                " aucun coût marginal n'est publié, et nous préférons compter trop"
+                " que trop peu.</p>",
                 f"<p>S'y ajoutent, et ne sont pas comptés dans ce total parce"
                 f" qu'ils s'éteignent : <strong class=\"cle-texte\">{transitoire:.0f} M€"
                 " par an pendant cinq ans</strong> pour l'apurement du stock de"
@@ -612,8 +651,8 @@ def corps() -> str:
                     "<p>Trois de nos mesures agissent en sens contraire sur le même"
                     " nombre, et un programme sérieux doit poser l'addition plutôt"
                     " que de laisser chacune briller de son côté.</p>"
-                    "<p><strong>Ce qui remplit.</strong> Il manque aujourd'hui plus de"
-                    " 23 000 places. Exécuter les peines en quatre-vingt-dix jours"
+                    "<p><strong>Ce qui remplit.</strong> Il manquait 27 485 places"
+                    " au 1<sup>er</sup> octobre 2026. Exécuter les peines en quatre-vingt-dix jours"
                     " (mesure 9) et apurer le stock (mesure 11) ajoutent des entrées :"
                     " de l'ordre de 3 000 à 5 000 personnes détenues en régime"
                     " permanent, selon la durée moyenne des peines concernées.</p>"
@@ -623,15 +662,17 @@ def corps() -> str:
                     " champ pénal des manquements qui n'y conduisent presque jamais :"
                     " son effet sur l'effectif détenu est réel mais faible, et nous"
                     " ne le chiffrons pas.</p>"
-                    "<p><strong>Ce que cela donne.</strong> 30 000 places livrées"
-                    " contre 23 000 manquantes et 3 000 à 5 000 entrées"
-                    " supplémentaires : l'équation se referme tout juste, et"
-                    " seulement si l'effectif détenu cesse de croître au rythme des"
-                    " trois dernières années. S'il continue, elle ne se referme pas,"
-                    " et il faudra soit construire davantage, soit prononcer moins de"
-                    " courtes peines. Nous préférons écrire cette incertitude que la"
-                    " passer sous silence : c'est la première chose qu'un adversaire"
-                    " calculerait.</p>"
+                    "<p><strong>Ce que cela donne.</strong> Il faudrait de 30 500 à"
+                    " 32 500 places ; nous en livrons 30 000, et seulement si nous"
+                    " tenons un rythme plus de quatre fois supérieur à celui du plan"
+                    " actuel. <strong>L'équation ne se referme pas</strong>, même si"
+                    " l'effectif détenu cessait dès aujourd'hui de croître ; or il a"
+                    " augmenté de 7,2 % en un an. Construire ne suffira donc pas : il"
+                    " faudra aussi prononcer moins de courtes peines, et la mesure 13"
+                    " n'est pas un complément mais une condition. Une version"
+                    " antérieure de cette page concluait l'inverse, sur des chiffres"
+                    " de février 2026. Nous préférons l'écrire : c'est la première"
+                    " chose qu'un adversaire calculerait.</p>"
                 ),
                 encadre(
                     "<h3>D'où vient l'argent</h3>"
@@ -639,14 +680,14 @@ def corps() -> str:
                     " des rares fonctions que le libéralisme assume de vouloir mieux"
                     " dotées, parce qu'elle est la condition de tout le reste : il n'y"
                     " a pas de marché sans contrat exécutoire, ni de liberté sans juge"
-                    " pour la faire respecter. L'effort — un peu plus de trois"
-                    " milliards par an, soit environ 0,2 % de la dépense"
-                    " publique — est un redéploiement au sein du budget de l'État."
+                    " pour la faire respecter. L'effort — jusqu'à"
+                    f" {_md(total_recurrent())} milliards par an, soit environ 0,3 % de"
+                    " la dépense publique — est un redéploiement au sein du budget de l'État."
                     "</p>"
                     "<p><strong>Et nous ne disons pas encore ce que nous coupons.</strong>"
                     " C'est la question que l'on nous posera en premier, et il serait"
-                    " malhonnête d'y répondre par une formule. Nommer 3,3 Md€"
-                    " d'économies relève du programme budgétaire d'ensemble du parti,"
+                    " malhonnête d'y répondre par une formule. Nommer"
+                    f" {_md(total_recurrent())} Md€ d'économies relève du programme budgétaire d'ensemble du parti,"
                     " pas de sa page justice ; nous nous engageons à ce que les deux"
                     " soient publiés ensemble, et à ce que celui-ci ne soit pas"
                     " présenté comme financé tant que l'autre ne l'a pas été.</p>"
@@ -659,9 +700,10 @@ def corps() -> str:
                     " fausse, le total change, et nous le corrigerons. Il a d'ailleurs"
                     " déjà changé — la première version de cette page annonçait"
                     " 2,8 Md€ alors que ses propres mesures, additionnées, en"
-                    " pesaient davantage. Le tableau est désormais calculé à partir"
-                    " des mesures, ce qui rend l'écart impossible plutôt"
-                    " qu'improbable.</p>",
+                    " pesaient davantage ; la deuxième annonçait 3,3 Md€ en oubliant"
+                    " le fonctionnement des prisons. Le tableau est désormais calculé à partir"
+                    " des mesures : il ne peut plus s'en écarter, mais il ne vaut que"
+                    " ce que valent leurs hypothèses.</p>",
                     genre="vigilance",
                 ),
             ]),

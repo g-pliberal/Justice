@@ -25,8 +25,8 @@ def corps() -> str:
             "Le constat",
             "Une institution pauvre, lente, et dont la loi change tous les deux ans",
             "La justice française coûte " + valeur("part_pib") + " du produit"
-            " intérieur brut, emploie deux fois moins de juges par habitant que la"
-            " médiane européenne et près de quatre fois moins de procureurs. Voici"
+            " intérieur brut, emploie un tiers de juges de moins par habitant que la"
+            " médiane européenne et plus de trois fois moins de procureurs. Voici"
             " ce que les sources publiques permettent d'établir, avant toute"
             " opinion.",
         ),
@@ -94,9 +94,9 @@ def corps() -> str:
                 " nationaux, mais des effectifs rapportés à la population.</p>",
                 barres(
                     (
-                        ("France", 11.1, "11,1", True),
+                        ("France", 11.3, "11,3", True),
                         ("Médiane du Conseil de l'Europe", 17.6, "17,6", False),
-                        ("Allemagne", 24.5, "environ 25", False),
+                        ("Allemagne", 24.7, "24,7", False),
                     ),
                     legende="Juges professionnels pour 100 000 habitants, données"
                             " 2022. Source : CEPEJ, rapport d'évaluation des"
@@ -131,23 +131,34 @@ def corps() -> str:
             "".join([
                 fiches("delai_civil", "delai_appel", "delai_prudhommes",
                        "delai_instruction"),
-                "<p>Ces moyennes additionnent des contentieux sans rapport : un"
-                " divorce par consentement mutuel et une succession disputée"
-                " comptent pour un dans la même statistique. Elles disent pourtant"
-                " quelque chose de simple — un justiciable français qui saisit un"
-                " juge en première instance, puis fait appel, attend couramment"
-                " <strong class=\"cle-texte\">deux à trois ans</strong> une décision"
-                " définitive.</p>",
+                "<p>Ces moyennes additionnent des contentieux sans rapport, du référé"
+                " à la succession disputée, et celle de première instance laisse de"
+                " côté les divorces. Elles disent pourtant quelque chose de simple :"
+                " le délai moyen de première instance et celui d'appel, mis bout à"
+                " bout, approchent <strong class=\"cle-texte\">deux ans</strong>. Et"
+                " la moyenne cache l'essentiel, qui est la dispersion : la moitié des"
+                " affaires se règle en moins de cinq mois, mais un quart en demande"
+                " près de neuf ou davantage, et un quart des appels dépasse vingt et"
+                " un mois.</p>",
+                note(
+                    "<p><strong>Correction.</strong> Une version antérieure de cette"
+                    " page donnait quatorze mois en moyenne pour une affaire civile"
+                    " en première instance. Les « Références statistiques Justice »"
+                    " donnent 7,9 mois en 2024, hors divorces : nous n'avons pas"
+                    " retrouvé la source du premier chiffre, et nous l'avons"
+                    " retiré.</p>",
+                    genre="vigilance",
+                ),
                 carte(
                     "<h3>Ce que le droit prévoit déjà</h3>"
                     "<p>L'article L. 141-1 du code de l'organisation judiciaire rend"
                     " l'État responsable du « fonctionnement défectueux du service de"
                     " la justice », et le délai déraisonnable en fait partie : des"
                     " justiciables obtiennent régulièrement une indemnisation à ce"
-                    " titre. Mais la charge de la démonstration leur revient, l'action"
-                    " se porte devant le tribunal judiciaire de Paris, et son existence"
-                    " même est ignorée de la quasi-totalité de ceux qui pourraient s'en"
-                    " prévaloir. Le droit existe ; il n'est pas praticable.</p>"
+                    " titre. Mais il faut engager un second procès, contre l'État, et y"
+                    " démontrer une faute lourde ou un déni de justice, pour une"
+                    " indemnité souvent modeste. Le droit existe ; il est difficile à"
+                    " exercer.</p>"
                 ),
             ]),
             ancre="delais",
@@ -168,9 +179,9 @@ def corps() -> str:
                     "<dd>Fusion du tribunal d'instance et du tribunal de grande"
                     " instance en tribunal judiciaire ; refonte de l'échelle des"
                     " peines — le « bloc peines » — avec interdiction de principe des"
-                    " peines d'emprisonnement ferme de moins d'un mois ; ouverture de"
-                    " la publication en ligne de l'ensemble des décisions de"
-                    " justice.</dd>"
+                    " peines d'emprisonnement ferme de moins d'un mois ; nouvelles"
+                    " règles de publication en ligne des décisions de justice, dont"
+                    " l'interdiction de profiler les magistrats.</dd>"
                     "<dt>Code de la justice pénale des mineurs, en vigueur depuis le"
                     " 30 septembre 2021</dt>"
                     "<dd>Remplace l'ordonnance du 2 février 1945. Procédure en deux"
