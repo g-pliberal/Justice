@@ -237,25 +237,27 @@ def corps() -> str:
                 " élevé, et il est sincère. Mais il ne porte que sur les affaires où"
                 " un auteur a été identifié, c'est-à-dire une minorité des plaintes"
                 " déposées. Pour la victime d'un cambriolage dont l'auteur n'a jamais"
-                " été retrouvé, un taux de réponse pénale de 90 % décrit un monde"
+                " été retrouvé, un taux de réponse pénale de 88 % décrit un monde"
                 " qu'elle ne reconnaît pas.</p>",
                 "<p>Quant à la récidive, elle est mesurée, et publiée chaque"
                 " année : " + valeur("recidive_1an") + " des personnes sorties de"
-                " prison en 2020 ont été condamnées à nouveau pour une infraction"
-                " commise dans l'année, et la série remonte aux sortants de 2016."
-                " Ce qui manque est ailleurs — le suivi <strong>à cinq ans</strong>."
-                " Le seul dont la France dispose, " + valeur("recidive") + " de"
-                " recondamnation, porte sur les personnes libérées en 2002 et a été"
-                " publié en 2011. Il n'a jamais été reconduit.</p>",
+                " prison en 2021 ont été condamnées à nouveau pour une infraction"
+                " commise dans l'année, et " + valeur("recidive") + " de celles"
+                " sorties en 2017 l'ont été dans les cinq ans. Ce qui manque est"
+                " ailleurs : aucun taux n'est publié <strong>par"
+                " établissement</strong>, et les taux bruts ne disent pas ce qui,"
+                " dans une peine ou un aménagement, fait baisser la"
+                " récidive.</p>",
                 note(
-                    "<p><strong>Correction.</strong> Une version antérieure de cette"
-                    " page affirmait que la récidive n'était plus mesurée depuis"
-                    " 2011. C'était faux : le service statistique du ministère"
-                    " publie une série annuelle à un an, la dernière en avril 2025."
-                    " Nous l'avons corrigée ici et sur la page du programme, et la"
-                    " mesure qui en découlait a changé d'objet : il s'agit"
-                    " d'étendre une série existante, non de la créer. Nous laissons"
-                    " la trace de l'erreur plutôt que de la faire disparaître.</p>",
+                    "<p><strong>Correction.</strong> Nous nous sommes trompés deux fois"
+                    " ici. Nous avons d'abord écrit que la récidive n'était plus"
+                    " mesurée depuis 2011, puis que le suivi à cinq ans n'avait"
+                    " jamais été reconduit. Les deux affirmations étaient fausses :"
+                    " le service statistique du ministère publie une série annuelle"
+                    " à un an, et il a publié un taux à cinq ans en décembre 2024,"
+                    " puis en avril 2026. La mesure 12 a changé d'objet en"
+                    " conséquence. Nous laissons la trace de l'erreur plutôt que de"
+                    " la faire disparaître.</p>",
                     genre="vigilance",
                 ),
             ]),

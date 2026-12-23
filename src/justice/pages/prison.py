@@ -137,8 +137,8 @@ def corps() -> str:
                         "<li>Une minorité de détenus travaille ou se forme.</li>"
                         "<li>Le suivi à la sortie dépend de services d'insertion"
                         " saturés.</li>"
-                        "<li>La récidive est mesurée à un an seulement, sans détail par"
-                        " établissement ni par type de peine.</li>"
+                        "<li>La récidive est mesurée à un an et à cinq ans, mais aucun"
+                        " taux n'est publié par établissement.</li>"
                         "</ul>"
                     ),
                     titre_demain="Le travail, la formation, et la mesure",
@@ -150,9 +150,8 @@ def corps() -> str:
                         " un contrat de droit commun adapté.</li>"
                         "<li>Rémunération réelle, dont une part indemnise les parties"
                         " civiles et une part est bloquée jusqu'à la sortie.</li>"
-                        "<li>Extension à cinq ans de la mesure annuelle de la"
-                        " recondamnation, avec une ventilation par établissement et"
-                        " par type de peine.</li>"
+                        "<li>Publication de la récidive par établissement, et évaluation"
+                        " de l'effet propre des peines et des aménagements.</li>"
                         "</ul>"
                     ),
                 ),
