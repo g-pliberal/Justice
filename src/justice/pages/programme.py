@@ -414,24 +414,27 @@ def corps() -> str:
                 " plutôt qu'à défendre un chiffre que nous aurions inventé.",
             ),
             mesure(
-                12, "Porter la mesure de la récidive à cinq ans",
-                "<p>Le ministère publie chaque année la récidive des sortants de"
-                " prison <strong>à un an</strong> — " + valeur("recidive_1an")
-                + " pour les sortants de 2020. Ce que la France n'a plus, c'est le"
-                " suivi à cinq ans : le dernier porte sur la cohorte 2002 et date de"
-                " 2011. Nous demandons l'extension de la série existante à cinq ans,"
-                " et sa ventilation par type de peine, par établissement et par mode"
-                " de sortie.</p>",
+                12, "Mesurer ce qui fait baisser la récidive",
+                "<p>Le ministère publie la récidive des sortants de prison à un an"
+                " — " + valeur("recidive_1an") + " pour les sortants de 2021 — et à"
+                " cinq ans — " + valeur("recidive") + " pour ceux de 2017. Nous"
+                " demandons ce qui n'existe pas encore : la publication annuelle"
+                " de ces taux <strong>par établissement</strong>, corrigés du"
+                " profil des personnes détenues, et une évaluation indépendante de"
+                " l'<strong>effet propre</strong> des peines, des aménagements, du"
+                " travail et de la formation.</p>",
                 porte="Décret", cout=COUTS[12].libelle,
-                objection="La récidive est mesurée, et publiée chaque année. Vous"
-                " proposez de créer ce qui existe — et vous l'aviez d'ailleurs écrit"
-                " vous-mêmes.",
-                reponse="Nous l'avions écrit, et c'était faux : la première version de"
-                " ce programme affirmait que la récidive n'était plus mesurée depuis"
-                " 2011. Elle l'est, à un an, et nous avons corrigé la page et le"
-                " constat qui la portait. Ce qui manque est le suivi long et la"
-                " ventilation : un taux global à un an ne dit pas si un aménagement de"
-                " peine vaut mieux qu'une sortie sèche, qui est la seule question que"
+                objection="La récidive est déjà mesurée, à un an et à cinq ans, et"
+                " selon le mode de sortie. Vous proposez de créer ce qui existe — et"
+                " vous l'aviez d'ailleurs écrit vous-mêmes.",
+                reponse="Nous l'avions écrit deux fois, et deux fois à tort : que la"
+                " récidive n'était plus mesurée depuis 2011, puis que le suivi à"
+                " cinq ans n'avait pas été reconduit. La mesure a donc changé"
+                " d'objet. Le ministère constate que 37,0 % des sorties sèches sont"
+                " suivies d'une recondamnation dans l'année, contre 29,5 % des"
+                " sorties aménagées. Mais ceux qui obtiennent un aménagement sont"
+                " aussi ceux dont le risque paraît le plus faible : un taux brut ne"
+                " dit pas ce que l'aménagement change, et c'est la question que"
                 " l'on se pose en écrivant une politique pénale.",
             ),
         ), ancre="execution"),

@@ -230,10 +230,12 @@ CHIFFRES: dict[str, Chiffre] = {
         "11,8",
         "Juges pour 100 000 habitants",
         "Juges professionnels en France, juges administratifs compris. La médiane"
-        " des États du Conseil de l'Europe est de 18,4. L'édition précédente"
+        " des États du Conseil de l'Europe est de 18,4. Le Conseil de l'Europe"
+        " confirme une médiane d'environ 18 ; nous n'avons pas pu ouvrir le"
+        " rapport lui-même pour la valeur française. L'édition précédente"
         " donnait 11,3 et 17,6 : la France progresse, l'Europe aussi, et l'écart"
         " ne se réduit pas.",
-        "cepej", "édition 2026",
+        "cepej", "édition 2026, données 2025",
         "Systèmes judiciaires européens — rapport d'évaluation de la CEPEJ,"
         " édition 2026, d'après le compte rendu d'Actu-Juridique du 7 décembre"
         " 2026",
@@ -244,8 +246,10 @@ CHIFFRES: dict[str, Chiffre] = {
         "3,4",
         "Procureurs pour 100 000 habitants",
         "France, hors délégués du procureur. La médiane des États du Conseil de"
-        " l'Europe est de 11,8 : près de trois fois et demie plus.",
-        "cepej", "édition 2026",
+        " l'Europe est de 11,8 : près de trois fois et demie plus. Le Conseil de"
+        " l'Europe confirme une médiane d'environ 12 ; nous n'avons pas pu"
+        " ouvrir le rapport lui-même pour la valeur française.",
+        "cepej", "édition 2026, données 2025",
         "Systèmes judiciaires européens — rapport d'évaluation de la CEPEJ,"
         " édition 2026, d'après le compte rendu d'Actu-Juridique du 7 décembre"
         " 2026",
@@ -313,36 +317,38 @@ CHIFFRES: dict[str, Chiffre] = {
     "delai_instruction": Chiffre(
         "environ 3 ans",
         "Une information judiciaire",
-        "Durée moyenne d'un dossier confié à un juge d'instruction, de"
-        " l'ouverture à la clôture.",
-        "justice", "2023",
-        "Références statistiques Justice, chapitre « La justice pénale »",
-        "",
-        "",
+        "36,4 mois en moyenne entre l'ouverture d'un dossier confié à un juge"
+        " d'instruction et sa clôture ; la moitié des dossiers est close en"
+        " moins de 27,8 mois.",
+        "justice", "2025",
+        "Références statistiques Justice, édition 2026, fiche 10.4",
+        "https://www.justice.gouv.fr/sites/default/files/2026-07/RSJ2026%2010_4.pdf",
+        V,
     ),
     # -- le pénal ------------------------------------------------------------
     "reponse_penale": Chiffre(
-        "près de 90 %",
+        "près de 88 %",
         "Taux de réponse pénale",
-        "Part des affaires « poursuivables » — auteur identifié, infraction"
-        " caractérisée — qui reçoivent une réponse du parquet. Le taux ne dit"
-        " rien des affaires classées faute d'auteur connu, qui sont la"
-        " majorité des plaintes déposées.",
-        "justice", "2023",
-        "Références statistiques Justice, chapitre « L'activité des parquets »",
-        "",
-        "",
+        "87,8 % en 2025, après 86,5 % en 2024. Part des affaires"
+        " « poursuivables » — auteur identifié, infraction caractérisée — qui"
+        " reçoivent une réponse du parquet. Le taux ne dit rien des affaires"
+        " sans auteur connu, qui sont la majorité des affaires traitées.",
+        "justice", "2025",
+        "Chiffres clés de la Justice, édition 2026",
+        "https://www.justice.gouv.fr/sites/default/files/2026-10/Chiffres_cles_Justice_2026.pdf",
+        V,
     ),
     "classement_auteur": Chiffre(
-        "environ 2 plaintes sur 3",
-        "Classées faute d'auteur identifié",
-        "Part des affaires reçues par les parquets qui sont classées sans suite"
-        " parce que l'auteur n'a pas été retrouvé : l'essentiel de l'écart"
-        " entre ce que vivent les victimes et le taux de réponse pénale.",
-        "justice", "2023",
-        "Références statistiques Justice, chapitre « L'activité des parquets »",
-        "",
-        "",
+        "environ 6 affaires sur 10",
+        "Sans auteur identifié",
+        "2,53 millions d'affaires sans mis en cause sur 4,24 millions traitées"
+        " par les parquets, soit 59,6 % : l'essentiel de l'écart entre ce que"
+        " vivent les victimes et le taux de réponse pénale. La proportion était"
+        " de 56 % en 2024.",
+        "justice", "2025",
+        "Chiffres clés de la Justice, édition 2026",
+        "https://www.justice.gouv.fr/sites/default/files/2026-10/Chiffres_cles_Justice_2026.pdf",
+        V,
     ),
     "execution_1an": Chiffre(
         "environ 79 %",
@@ -387,35 +393,35 @@ CHIFFRES: dict[str, Chiffre] = {
         V_SEPTEMBRE,
     ),
     "recidive": Chiffre(
-        "59 %",
+        "61,7 %",
         "Recondamnés dans les cinq ans",
-        "Part des personnes sorties de prison recondamnées dans les cinq ans ;"
-        " 46 % sont réincarcérées. L'étude porte sur les personnes libérées"
-        " en 2002 et a été publiée en 2011. Elle n'a jamais été reconduite :"
-        " c'est le seul suivi à cinq ans dont la France dispose, et il décrit"
-        " une cohorte d'il y a plus de vingt ans.",
-        "justice", "cohorte 2002, publiée en 2011",
-        "Annie Kensey et Abdelmalik Benaouda, « Les risques de récidive des"
-        " sortants de prison — une nouvelle évaluation », Cahiers d'études"
-        " pénitentiaires et criminologiques n° 36",
-        "",
-        "",
+        "Part des personnes sorties de prison en 2017 condamnées à nouveau pour"
+        " une infraction commise dans les cinq ans suivant leur libération,"
+        " après 61,6 % pour les sortants de 2016. Une étude plus ancienne, sur"
+        " les sortants de 2002, donnait 59 % : les définitions diffèrent, et"
+        " l'écart ne se lit pas comme une hausse.",
+        "justice", "sortants 2017, publié en avril 2026",
+        "Guillaume Grosbois et Evan Le Bihan, « Sortants de prison en 2021 :"
+        " stabilité de la récidive un an après la libération », Infos rapides"
+        " Justice n° 37, SSER",
+        "https://www.justice.gouv.fr/sites/default/files/2026-04/Infos_Rapides_Justice_n37.pdf",
+        V,
     ),
     "recidive_1an": Chiffre(
         "34,2 %",
         "Recondamnés dans l'année",
-        "Part des personnes sorties de prison en 2020 condamnées à nouveau"
-        " pour une infraction commise dans l'année suivant leur libération."
-        " La série existe et se poursuit : 33,2 % pour les sortants de 2016,"
-        " 33,4 % en 2017, 33,1 % en 2018, 31,7 % en 2019. Elle s'arrête à un"
-        " an, ne distingue ni l'établissement ni le mode de sortie, et les"
-        " cohortes 2019 et 2020 sont déformées par la crise sanitaire.",
-        "justice", "sortants 2020, publié en avril 2025",
-        "Kevin Schmitt, « Récidive des sortants de prison après un an : des"
-        " évolutions contrastées en lien avec la crise sanitaire », Infos"
-        " rapides Justice n° 27, SSER",
-        "https://www.justice.gouv.fr/sites/default/files/2025-04/Infos_Rapides_Justice_n27.pdf",
-        V_SEPTEMBRE,
+        "Part des personnes sorties de prison en 2021 condamnées à nouveau pour"
+        " une infraction commise dans l'année suivant leur libération. Le taux"
+        " est de 37,0 % après une sortie sèche et de 29,5 % après une sortie"
+        " aménagée, mais les deux publics ne sont pas les mêmes : cet écart ne"
+        " mesure pas, à lui seul, l'effet de l'aménagement. Aucun taux n'est"
+        " publié par établissement.",
+        "justice", "sortants 2021, publié en avril 2026",
+        "Guillaume Grosbois et Evan Le Bihan, « Sortants de prison en 2021 :"
+        " stabilité de la récidive un an après la libération », Infos rapides"
+        " Justice n° 37, SSER",
+        "https://www.justice.gouv.fr/sites/default/files/2026-04/Infos_Rapides_Justice_n37.pdf",
+        V,
     ),
     "incriminations": Chiffre(
         "plus de 17 000",
@@ -505,7 +511,7 @@ CHIFFRES: dict[str, Chiffre] = {
         "J.M.B. et autres c. France, requêtes n° 9671/15 et 31 autres,"
         " arrêt du 30 janvier 2020",
         "https://hudoc.echr.coe.int/fre?i=001-200446",
-        "",
+        V,
     ),
     "cout_detention": Chiffre(
         "environ 126 €",
@@ -547,26 +553,29 @@ CHIFFRES: dict[str, Chiffre] = {
     ),
     # -- le civil et l'économique -------------------------------------------
     "juges_consulaires": Chiffre(
-        "environ 3 500",
+        "environ 3 400",
         "Juges consulaires bénévoles",
-        "Les tribunaux de commerce sont rendus par des chefs d'entreprise élus"
-        " par leurs pairs, non rémunérés. Depuis le 1er janvier 2025, douze"
-        " d'entre eux sont devenus, à titre expérimental, des tribunaux des"
-        " activités économiques.",
-        "justice", "2025",
-        "Chiffres clés de la Justice, édition annuelle",
-        "",
-        "",
+        "3 379 au 30 septembre 2025. Les tribunaux de commerce sont composés de"
+        " chefs d'entreprise élus par leurs pairs, non rémunérés. Depuis le"
+        " 1er janvier 2025, douze d'entre eux sont devenus, à titre"
+        " expérimental, des tribunaux des activités économiques.",
+        "justice", "30 septembre 2025",
+        "Inspection générale de la justice, « Mission d'évaluation relative aux"
+        " fonds de concours des tribunaux de commerce et des tribunaux des"
+        " activités économiques », rapport n° 005-26, février 2026, p. 11",
+        "https://www.justice.gouv.fr/sites/default/files/2026-07/rapport_mission_fonds_concours_tribunaux.pdf",
+        V,
     ),
     "aide_juridictionnelle": Chiffre(
-        "environ 600 M€",
+        "environ 700 M€",
         "Aide juridictionnelle",
-        "Dépense annuelle de l'État pour l'accès au juge des justiciables sans"
-        " ressources suffisantes, pour près d'un million d'admissions.",
-        "justice", "2024",
-        "Chiffres clés de la Justice, édition annuelle",
-        "",
-        "",
+        "704 M€ dépensés en 2025, après 657 M€ en 2024, pour l'accès au juge des"
+        " justiciables sans ressources suffisantes : près d'un million"
+        " d'admissions dans l'année.",
+        "justice", "2025",
+        "Chiffres clés de la Justice, édition 2026",
+        "https://www.justice.gouv.fr/sites/default/files/2026-10/Chiffres_cles_Justice_2026.pdf",
+        V,
     ),
     "confiance": Chiffre(
         "45 %",
